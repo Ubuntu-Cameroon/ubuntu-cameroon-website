@@ -107,7 +107,11 @@ const ogLocale = { en: "en_US", fr: "fr_FR" } as const;
                         el.classList.add("is-" + t);
                     });
                     document.querySelectorAll(".cm-theme-toggle").forEach(function (b) {
-                        b.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+                        var label = theme === "dark" ? b.getAttribute("data-label-to-light") : b.getAttribute("data-label-to-dark");
+                        if (label) {
+                            b.setAttribute("aria-label", label);
+                            b.setAttribute("title", label);
+                        }
                     });
                 }
                 apply(current());

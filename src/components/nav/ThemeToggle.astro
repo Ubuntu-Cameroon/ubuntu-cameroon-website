@@ -1,0 +1,34 @@
+---
+import { languages } from "@/i18n/ui";
+const lang = (Astro.currentLocale ?? "en") as keyof typeof languages;
+const toDark = lang === "fr" ? "Passer en mode sombre" : "Switch to dark mode";
+const toLight = lang === "fr" ? "Passer en mode clair" : "Switch to light mode";
+---
+
+<button
+    type="button"
+    class="cm-theme-toggle"
+    aria-label={toLight}
+    title={toLight}
+    data-label-to-dark={toDark}
+    data-label-to-light={toLight}
+>
+    <!-- Sun: shown in dark mode (click to switch to light). -->
+    <svg class="cm-theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4.5" fill="currentColor"></circle>
+        <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="1.5" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22.5"></line>
+            <line x1="1.5" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22.5" y2="12"></line>
+            <line x1="4.6" y1="4.6" x2="6.4" y2="6.4"></line>
+            <line x1="17.6" y1="17.6" x2="19.4" y2="19.4"></line>
+            <line x1="4.6" y1="19.4" x2="6.4" y2="17.6"></line>
+            <line x1="17.6" y1="6.4" x2="19.4" y2="4.6"></line>
+        </g>
+    </svg>
+    <!-- Moon: shown in light mode (click to switch to dark). -->
+    <svg class="cm-theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.7 9.7 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8Z"></path>
+    </svg>
+</button>

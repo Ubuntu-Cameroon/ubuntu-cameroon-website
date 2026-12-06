@@ -2,8 +2,6 @@ export default {
   localeName: "English",
   locale: {
     "a11y.skip": "Skip to main content",
-    "theme.toggle": "Light / dark",
-    "theme.toggleLabel": "Switch between light and dark theme",
     "hero.join": "Join the community",
     "hero.events": "Upcoming events",
     "banner.latestEvent": "Latest event",
@@ -36,7 +34,6 @@ export default {
     "nav.docs": "Docs & help",
     "nav.about": "About",
     "nav.contribute": "Contribute",
-    "nav.language": "Language",
     "home.feeds.title": "Latest from our community",
     "home.feeds.forum": "Forum",
     "home.feeds.empty":

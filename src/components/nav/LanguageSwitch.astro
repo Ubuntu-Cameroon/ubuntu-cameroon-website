@@ -1,0 +1,31 @@
+---
+import { languages, defaultLang } from "@/i18n/ui";
+import { getUrlWithoutLang } from "@/i18n/utils";
+
+const lang = (Astro.currentLocale ?? defaultLang) as keyof typeof languages;
+const { path } = getUrlWithoutLang(Astro.url);
+const codes = Object.keys(languages) as Array<keyof typeof languages>;
+const hrefFor = (l: string) => (l === defaultLang ? path : `/${l}${path}`);
+const groupLabel = lang === "fr" ? "Langue" : "Language";
+---
+
+<nav class="cm-lang-switch" aria-label={groupLabel}>
+    {codes.map((code) =>
+        code === lang ? (
+            <span class="cm-lang-switch__item is-active" aria-current="true" lang={code} title={languages[code]}>
+                {code.toUpperCase()}
+            </span>
+        ) : (
+            <a
+                class="cm-lang-switch__item"
+                href={hrefFor(code)}
+                hreflang={code}
+                lang={code}
+                title={languages[code]}
+                aria-label={languages[code]}
+            >
+                {code.toUpperCase()}
+            </a>
+        ),
+    )}
+</nav>

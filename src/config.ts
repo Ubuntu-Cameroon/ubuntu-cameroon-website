@@ -3,7 +3,7 @@ import HeroPhoto from "@/assets/photos/closing-group.jpg";
 import EventsHeroPhoto from "@/assets/photos/hall.jpg";
 import type { ui } from "@/i18n/ui";
 import { useTranslations, useTranslatedPath } from "@/i18n/utils";
-import { languages, defaultLang, showDefaultLang } from "@/i18n/ui";
+import { defaultLang } from "@/i18n/ui";
 
 // Ubuntu Cameroon community channels. Only list channels that really exist:
 // the "Follow us" list on the home page and the footer are built from these.
@@ -105,31 +105,6 @@ export const WebsiteConfig = (lang: keyof typeof ui = defaultLang) => {
           items: [],
         },
       ],
-
-      rightMenu: (page: { path: string; i18n: boolean }) => {
-        const langPickerItems = (
-          Object.keys(languages) as Array<keyof typeof ui>
-        ).map((langCode) => {
-          const label = languages[langCode];
-
-          const translatedPath =
-            !showDefaultLang && langCode === defaultLang
-              ? page.path
-              : `/${langCode}${page.path}`;
-
-          return {
-            label,
-            href: translatedPath,
-          };
-        });
-
-        return [
-          {
-            label: `${t("nav.language")}: ${languages[lang]}`,
-            items: langPickerItems,
-          },
-        ];
-      },
     },
 
     footer: () => ({

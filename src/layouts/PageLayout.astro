@@ -3,7 +3,6 @@ import Layout from "@/layouts/Layout.astro";
 import Navigation from "@/components/Navigation.astro";
 import { WebsiteConfig } from "@/config";
 import { languages } from "@/i18n/ui";
-import { getUrlWithoutLang } from "@/i18n/utils";
 import type { ComponentProps } from "astro/types";
 
 interface Props {
@@ -15,14 +14,12 @@ interface Props {
 
 const lang = Astro.currentLocale;
 const config = WebsiteConfig(lang as keyof typeof languages);
-const page = getUrlWithoutLang(Astro.url);
 const { title, description, bodyClass, image } = Astro.props;
 ---
 
 <Layout title={title} description={description} bodyClass={bodyClass} image={image}>
     <Navigation
         menu={config.navigation.menu()}
-        rightMenu={config.navigation.rightMenu(page)}
     />
     <main id="main-content" tabindex="-1">
         <slot />

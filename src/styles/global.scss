@@ -42,17 +42,150 @@ button:focus-visible,
 }
 
 // Theme toggle in the navigation.
+// Top bar: site name, language pill and theme icon button.
+@media (min-width: 1036px) {
+	.p-navigation__row {
+		display: flex;
+		align-items: stretch;
+		gap: 0 1rem;
+	}
+	.p-navigation__banner {
+		flex: 0 0 auto;
+	}
+	.p-navigation__nav {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+}
+.p-navigation__tagged-logo,
+.p-navigation__tagged-logo > .p-navigation__link {
+	min-width: 0;
+}
+.p-navigation__logo-title {
+	max-width: none !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	white-space: normal !important;
+	line-height: 1.2;
+}
+@media (min-width: 1036px) {
+	.p-navigation__logo-title {
+		white-space: nowrap !important;
+	}
+}
+@media (max-width: 459px) {
+	.p-navigation__logo-title {
+		font-size: 1.0625rem;
+	}
+}
+
+.cm-nav-tools {
+	align-items: center;
+	display: flex;
+	flex: 0 0 auto;
+	gap: 0.5rem;
+}
+.cm-nav-tools--desktop {
+	margin-left: auto;
+	padding-left: 1rem;
+}
+.cm-nav-tools--mobile {
+	margin-left: auto;
+	padding-right: 0.25rem;
+}
+@media (min-width: 1036px) {
+	.cm-nav-tools--mobile {
+		display: none;
+	}
+}
+@media (max-width: 1035px) {
+	.cm-nav-tools--desktop {
+		display: none;
+	}
+}
+
+.cm-lang-switch {
+	border: 1px solid currentColor;
+	border-color: color-mix(in srgb, currentColor 45%, transparent);
+	border-radius: 999px;
+	display: inline-flex;
+	padding: 2px;
+}
+.cm-lang-switch__item {
+	align-items: center;
+	border-radius: 999px;
+	color: inherit;
+	display: inline-flex;
+	font-size: 0.875rem;
+	font-weight: 600;
+	justify-content: center;
+	letter-spacing: 0.04em;
+	line-height: 1;
+	min-height: 40px;
+	min-width: 44px;
+	padding: 0 0.75rem;
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+
+	&:visited {
+		color: inherit;
+	}
+	&:hover {
+		background: color-mix(in srgb, currentColor 14%, transparent);
+		text-decoration: none;
+	}
+	&.is-active {
+		background: $cm-orange;
+		color: #fff;
+	}
+}
+
 .cm-theme-toggle {
+	align-items: center;
 	background: transparent;
-	border: 0;
+	border: 1px solid transparent;
+	border-radius: 50%;
 	color: inherit;
 	cursor: pointer;
+	display: inline-flex;
+	flex: 0 0 auto;
+	height: 44px;
+	justify-content: center;
 	margin: 0;
-	padding: 0 1rem;
-	height: 100%;
-	min-height: 3rem;
-	font: inherit;
-	white-space: nowrap;
+	padding: 0;
+	position: relative;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+	width: 44px;
+
+	&:hover {
+		background: color-mix(in srgb, currentColor 14%, transparent);
+		border-color: color-mix(in srgb, currentColor 30%, transparent);
+	}
+
+	svg {
+		position: absolute;
+		transition: opacity 0.3s ease, transform 0.4s ease;
+	}
+	// Dark theme (the default): show the sun.
+	.cm-theme-toggle__moon {
+		opacity: 0;
+		transform: rotate(-90deg) scale(0.5);
+	}
+}
+html[data-cm-theme="light"] .cm-theme-toggle {
+	.cm-theme-toggle__sun {
+		opacity: 0;
+		transform: rotate(90deg) scale(0.5);
+	}
+	.cm-theme-toggle__moon {
+		opacity: 1;
+		transform: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.cm-theme-toggle svg {
+		transition: none;
+	}
 }
 
 // Home hero: an orange suru band on the right behind the logo tag.
@@ -225,5 +358,32 @@ button:focus-visible,
 	@media (max-width: 619px) {
 		font-size: 1rem;
 		line-height: 1.5;
+	}
+}
+
+// Phones: give the site name the free space. Below 460 px the language
+// pill moves into the menu panel so the name fits in two lines.
+@media (max-width: 1035px) {
+	.p-navigation__tagged-logo {
+		flex: 1 1 auto;
+	}
+}
+@media (max-width: 459px) {
+	.cm-nav-tools--mobile {
+		gap: 0.125rem;
+		padding-right: 0;
+	}
+	.cm-nav-tools--mobile .cm-lang-switch {
+		display: none;
+	}
+}
+// Language pill inside the opened menu panel, small phones only.
+.cm-nav-tools--menu {
+	display: none;
+}
+@media (max-width: 459px) {
+	.cm-nav-tools--menu {
+		display: flex;
+		padding: 0.75rem 1.5rem 1rem;
 	}
 }

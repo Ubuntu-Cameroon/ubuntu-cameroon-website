@@ -2,8 +2,6 @@ export default {
   localeName: "Français",
   locale: {
     "a11y.skip": "Aller au contenu principal",
-    "theme.toggle": "Clair / sombre",
-    "theme.toggleLabel": "Basculer entre le thème clair et le thème sombre",
     "hero.join": "Rejoindre la communauté",
     "hero.events": "Prochains événements",
     "banner.latestEvent": "Dernier événement",
@@ -36,7 +34,6 @@ export default {
     "nav.docs": "Docs & aide",
     "nav.about": "À propos",
     "nav.contribute": "Contribuer",
-    "nav.language": "Langue",
     "home.feeds.title": "Les dernières nouvelles de la communauté",
     "home.feeds.forum": "Forum",
     "home.feeds.empty":

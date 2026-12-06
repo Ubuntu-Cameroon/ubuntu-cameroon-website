@@ -15,19 +15,18 @@ export interface DropdownItem {
     selected?: boolean;
 }
 
-import { useTranslations } from "@/i18n/utils";
+import ThemeToggle from "@/components/nav/ThemeToggle.astro";
+import LanguageSwitch from "@/components/nav/LanguageSwitch.astro";
 const lang = Astro.currentLocale;
 const config = WebsiteConfig(lang as keyof typeof languages);
-const t = useTranslations(lang as keyof typeof languages);
 
 const {
     menu = [],
-    rightMenu = [],
 } = Astro.props;
 ---
 
 <header id="navigation" class="p-navigation is-dark">
-    <div class="p-navigation__row--25-75">
+    <div class="p-navigation__row">
         <div class="p-navigation__banner">
             <div class="p-navigation__tagged-logo">
                 <a class="p-navigation__link" href={config.navigation.homeHref}>
@@ -40,6 +39,10 @@ const {
                     </div>
                     <span class="p-navigation__logo-title">{config.metadata.title}</span>
                 </a>
+            </div>
+            <div class="cm-nav-tools cm-nav-tools--mobile">
+                <LanguageSwitch />
+                <ThemeToggle />
             </div>
             <a href="#navigation"
                 class="p-navigation__toggle--open" aria-haspopup="menu" aria-expanded="false"
@@ -74,41 +77,13 @@ const {
             ))}
                 
             </ul>
-            <ul class="p-navigation__items" aria-label="Language menu">
-                <li class="p-navigation__item is-right-shifted">
-                    <button
-                        type="button"
-                        class="cm-theme-toggle p-navigation__link"
-                        aria-pressed="false"
-                        aria-label={t("theme.toggleLabel")}
-                        title={t("theme.toggleLabel")}
-                    >
-                        <span aria-hidden="true">◐</span> {t("theme.toggle")}
-                    </button>
-                </li>
-                {rightMenu.map((navItem: MenuItem, index: number) => (
-                    (navItem.items?.length ?? 0) <= 0 ? (
-                        <li class="p-navigation__item">
-                            <a class="p-navigation__link" href={navItem.href}>{navItem.label}</a>
-                        </li>
-                    ) : (
-                        <li class="p-navigation__item--dropdown-toggle" id={`rlink-${index}`}>
-                            <a href={`#rlink-${index}-menu`}
-                                aria-controls={`rlink-${index}-menu`}
-                                class="p-navigation__link">{navItem.label}</a>
-                            <ul class="p-navigation__dropdown--right"
-                                id={`rlink-${index}-menu`}
-                                aria-hidden="true">
-                                {(navItem.items ?? []).map((subMenuItem)=>(
-                                <li>
-                                    <a href={subMenuItem.href} class="p-navigation__dropdown-item">{subMenuItem.label}</a>
-                                </li>
-                                ))}
-                            </ul>
-                        </li>
-                    )
-                ))}
-            </ul>
+            <div class="cm-nav-tools cm-nav-tools--menu">
+                <LanguageSwitch />
+            </div>
+            <div class="cm-nav-tools cm-nav-tools--desktop">
+                <LanguageSwitch />
+                <ThemeToggle />
+            </div>
         </nav>
     </div>
 </header>
