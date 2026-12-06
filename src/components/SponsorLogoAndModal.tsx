@@ -7,6 +7,7 @@ type SponsorLogoAndModalProps = {
     level: string;
     logoImageSrc?: string;
     darkLogoImageSrc?: string;
+    logoOnLight?: boolean;
     description: string;
     url: string;
     small?: boolean;
@@ -54,7 +55,7 @@ export default function SponsorLogoAndModal(props: SponsorLogoAndModalProps) {
         <>
             <button
                 ref={opener}
-                className="p-button--base cm-sponsor-logo"
+                className={`p-button--base cm-sponsor-logo${props.logoOnLight ? " cm-sponsor-logo--on-light" : ""}`}
                 onClick={() => setOpen(true)}
                 aria-controls={modalId}
                 aria-haspopup="dialog"

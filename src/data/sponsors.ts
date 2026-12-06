@@ -15,12 +15,15 @@ import chaossLogo from "@/assets/sponsors/chaoss.webp";
 import dsfLogo from "@/assets/sponsors/django-software-foundation.webp";
 import jetbrainsLogo from "@/assets/sponsors/jetbrains.webp";
 import defnaLogo from "@/assets/sponsors/defna.png";
+import pythonCameroonLogo from "@/assets/sponsors/python-cameroon.webp";
 import pythonAnywhereLogo from "@/assets/sponsors/pythonanywhere.svg";
 
 export type Sponsor = {
     name: string;
     // No logo: the name is shown as a text card.
     logoUrl?: string;
+    // Show the logo on a white card in the dark theme (dark parts would vanish).
+    logoOnLight?: boolean;
     // Logo to use on a dark background, when the default one does not show well.
     logoDarkTheme?: string;
     url: string;
@@ -172,8 +175,10 @@ export const sponsors: Sponsor[] = [
         },
     },
     {
-        // Partner, not a sponsor. No logo file yet, so the name is shown.
+        // Partner, not a sponsor. Logo from https://cm.pycon.org.
         name: "Python Cameroon",
+        logoUrl: pythonCameroonLogo.src,
+        logoOnLight: true,
         url: "https://cm.pycon.org",
         level: partner,
         description: {

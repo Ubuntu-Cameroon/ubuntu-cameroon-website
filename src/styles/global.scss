@@ -384,3 +384,8 @@ html[data-cm-theme="light"] .cm-theme-toggle {
 		gap: 0.25rem;
 	}
 }
+html[data-cm-theme="dark"] .cm-sponsor-logo--on-light img {
+	background: #fff;
+	border-radius: 0.25rem;
+	padding: 0.5rem;
+}
