@@ -1,0 +1,7 @@
+---
+
+import MainPage from "@/components/MainPage.astro"
+import { getLangFromUrl } from "@/i18n/utils";
+const lang = getLangFromUrl(Astro.url); 
+---
+<MainPage lang={lang}/>
