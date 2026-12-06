@@ -1,6 +1,10 @@
 // Sponsors of UbuCon × PyCon Cameroon 2026, as listed in the joint event report
 // (https://cm.pycon.org/report) and on https://2026.ubuntu-cm.org.
 import canonicalLogo from "@/assets/sponsors/ubuntu.png";
+import canonicalLogoWhite from "@/assets/sponsors/ubuntu_white.png";
+import awsLogoWhite from "@/assets/sponsors/aws_white.svg";
+import valkeyLogoWhiteBg from "@/assets/sponsors/valkey_white_bg.png";
+import jetbrainsLogoWhiteBg from "@/assets/sponsors/jetbrains_white_bg.webp";
 import awsLogo from "@/assets/sponsors/aws.svg";
 import apifyLogo from "@/assets/sponsors/apify.svg";
 import valkeyLogo from "@/assets/sponsors/valkey.svg";
@@ -15,7 +19,10 @@ import pythonAnywhereLogo from "@/assets/sponsors/pythonanywhere.svg";
 
 export type Sponsor = {
     name: string;
-    logoUrl: string;
+    // No logo: the name is shown as a text card.
+    logoUrl?: string;
+    // Logo to use on a dark background, when the default one does not show well.
+    logoDarkTheme?: string;
     url: string;
     level: { en: string; fr: string };
     description: { en: string; fr: string };
@@ -26,11 +33,24 @@ const dinner = { en: "Speaker dinner sponsor", fr: "Sponsor du dîner des interv
 const bronze = { en: "Bronze sponsor", fr: "Sponsor Bronze" };
 const communityLevel = { en: "Community sponsor", fr: "Sponsor communautaire" };
 const hosting = { en: "Hosting sponsor", fr: "Sponsor hébergement" };
+const partner = { en: "Partner", fr: "Partenaire" };
+
+// Sponsor levels in display order, with their heading and the logo column
+// width on large / medium / small screens (as on the UbuCon Cameroon site).
+export const sponsorLevels = [
+    { level: diamond, heading: { en: "Diamond", fr: "Diamant" }, size: [5, 5, 4] },
+    { level: dinner, heading: { en: "Speaker dinner", fr: "Dîner des intervenants" }, size: [3, 3, 2] },
+    { level: bronze, heading: { en: "Bronze", fr: "Bronze" }, size: [3, 3, 2] },
+    { level: communityLevel, heading: { en: "Community", fr: "Communauté" }, size: [3, 3, 2] },
+    { level: hosting, heading: { en: "Hosting", fr: "Hébergement" }, size: [3, 3, 2] },
+    { level: partner, heading: { en: "Partners", fr: "Partenaires" }, size: [3, 3, 2] },
+];
 
 export const sponsors: Sponsor[] = [
     {
         name: "Canonical",
         logoUrl: canonicalLogo.src,
+        logoDarkTheme: canonicalLogoWhite.src,
         url: "https://canonical.com",
         level: diamond,
         description: {
@@ -41,6 +61,7 @@ export const sponsors: Sponsor[] = [
     {
         name: "AWS",
         logoUrl: awsLogo.src,
+        logoDarkTheme: awsLogoWhite.src,
         url: "https://aws.amazon.com",
         level: dinner,
         description: {
@@ -61,6 +82,7 @@ export const sponsors: Sponsor[] = [
     {
         name: "Valkey",
         logoUrl: valkeyLogo.src,
+        logoDarkTheme: valkeyLogoWhiteBg.src,
         url: "https://valkey.io",
         level: bronze,
         description: {
@@ -121,6 +143,7 @@ export const sponsors: Sponsor[] = [
     {
         name: "JetBrains",
         logoUrl: jetbrainsLogo.src,
+        logoDarkTheme: jetbrainsLogoWhiteBg.src,
         url: "https://www.jetbrains.com",
         level: communityLevel,
         description: {
@@ -146,6 +169,16 @@ export const sponsors: Sponsor[] = [
         description: {
             en: "PythonAnywhere is an online environment for developing and hosting Python applications in the browser.",
             fr: "PythonAnywhere est un environnement en ligne pour développer et héberger des applications Python depuis le navigateur.",
+        },
+    },
+    {
+        // Partner, not a sponsor. No logo file yet, so the name is shown.
+        name: "Python Cameroon",
+        url: "https://cm.pycon.org",
+        level: partner,
+        description: {
+            en: "The Python community of Cameroon, organiser of PyCon Cameroon and co-host of UbuCon × PyCon Cameroon 2026.",
+            fr: "La communauté Python du Cameroun, organisatrice de PyCon Cameroon et co-organisatrice d’UbuCon × PyCon Cameroon 2026.",
         },
     },
 ];

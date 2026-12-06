@@ -1,43 +1,57 @@
 ---
-import { sponsors } from "@/data/sponsors";
+// Sponsors & partners, laid out like the UbuCon Cameroon site: the level on
+// the left, a rule and the logos on the right. Each logo opens a dialog.
+import { sponsors, sponsorLevels } from "@/data/sponsors";
+import { community } from "@/config";
 import { languages } from "@/i18n/ui";
-import SponsorLogoAndModal from "@/components/SponsorLogoAndModal.tsx";
-const lang = (Astro.currentLocale ?? "en") as keyof typeof languages;
 import { useTranslations } from "@/i18n/utils";
+import SponsorLogoAndModal from "@/components/SponsorLogoAndModal.tsx";
+
+const lang = (Astro.currentLocale ?? "en") as keyof typeof languages;
 const t = useTranslations(lang);
+const levels = sponsorLevels
+    .map((l) => ({ ...l, list: sponsors.filter((s) => s.level === l.level) }))
+    .filter((l) => l.list.length > 0);
 ---
 
-<div class="p-section">
-    <div class="row"><h2>{t("banner.sponsors")}</h2></div>
-    <div class="row"><p>{t("banner.sponsorsDescription")}</p></div>
-    <div class="p-section--shallow">
-        <div class="row">
-            <hr class="p-rule" />
-        </div>
-        <div class="row">
-            <div class="col-12">
-                <div class="row">
-                    {sponsors.map((item, idx) => (
-                        <div
-                            class="col-3 col-medium-2 col-small-2"
-                            style={{ alignContent: "center", backgroundColor: "#ffffff", marginBottom: "1.5rem" }}
-                        >
-                            <SponsorLogoAndModal
-                                name={item.name}
-                                index={idx}
-                                logoImageSrc={item.logoUrl}
-                                description={item.description[lang]}
-                                url={item.url}
-                                level={item.level[lang]}
-                                websiteLabel={lang === "fr" ? "Site web" : "Website"}
-                                closeLabel={lang === "fr" ? "Fermer" : "Close"}
-                                showPopup={true}
-                                client:only="react"
-                            />
-                        </div>
-                    ))}
+<section class="p-section cm-sponsors" id="sponsors" aria-labelledby="sponsors-title">
+    <div class="grid-row">
+        <h2 id="sponsors-title">{t("sponsors.title")}</h2>
+        <p>
+            {t("sponsors.description")}
+            <a href={`mailto:${community.email}`}>{t("sponsors.become")} ›</a>
+        </p>
+    </div>
+    {levels.map((level, levelIndex) => (
+        <div class="p-section--shallow">
+            <div class="grid-row--25-75">
+                <div class="grid-col">
+                    <h3>{level.heading[lang]}</h3>
+                </div>
+                <div class="grid-col p-logo-section">
+                    <hr class="p-rule" />
+                    <div class="grid-row p-logo-items">
+                        {level.list.map((item, idx) => (
+                            <div class={`grid-col-${level.size[0]} grid-col-medium-${level.size[1]} grid-col-small-${level.size[2]} p-logo-item`}>
+                                <SponsorLogoAndModal
+                                    name={item.name}
+                                    id={`sponsor-${levelIndex}-${idx}`}
+                                    logoImageSrc={item.logoUrl}
+                                    darkLogoImageSrc={item.logoDarkTheme}
+                                    description={item.description[lang]}
+                                    url={item.url}
+                                    level={item.level[lang]}
+                                    small={level.heading.en === "Community"}
+                                    aboutLabel={t("sponsors.about")}
+                                    websiteLabel={t("sponsors.visit")}
+                                    closeLabel={t("sponsors.close")}
+                                    client:only="react"
+                                />
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
+    ))}
+</section>

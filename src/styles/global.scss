@@ -68,7 +68,7 @@ button:focus-visible,
 	white-space: normal !important;
 	line-height: 1.2;
 }
-@media (min-width: 1036px) {
+@media (min-width: 1380px) {
 	.p-navigation__logo-title {
 		white-space: nowrap !important;
 	}
@@ -188,146 +188,6 @@ html[data-cm-theme="light"] .cm-theme-toggle {
 	}
 }
 
-// Home hero: an orange suru band on the right behind the logo tag.
-.cm-hero {
-	position: relative;
-	overflow: hidden;
-	padding-top: 3rem;
-	padding-bottom: 3rem;
-
-	&::before {
-		content: "";
-		position: absolute;
-		inset: 0 0 0 auto;
-		width: 45%;
-		background: linear-gradient(150deg, $cm-orange 0%, #c34113 55%, #77216f 130%);
-		clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%);
-		pointer-events: none;
-	}
-
-	.row {
-		position: relative;
-	}
-
-	.cm-hero__tag {
-		display: flex;
-		justify-content: flex-end;
-		align-items: center;
-		height: 100%;
-	}
-
-	.cm-hero__tag-box {
-		background: $cm-orange;
-		padding: 1.5rem 1.5rem 3rem;
-		box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
-		width: 11rem;
-
-		img {
-			display: block;
-			width: 100%;
-		}
-	}
-
-	@media (max-width: 619px) {
-		&::before {
-			width: 100%;
-			height: 6rem;
-			inset: auto 0 0 0;
-			clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
-		}
-		.cm-hero__tag {
-			display: none;
-		}
-	}
-}
-
-.cm-hero-photo {
-	padding-top: 0;
-}
-
-// Rotating highlight cards ("moving card").
-.cm-carousel {
-	position: relative;
-	background: linear-gradient(120deg, #2c2c2c 0%, #3b1a12 60%, #5e2311 100%);
-	color: #fff;
-	border-left: 6px solid $cm-orange;
-	margin-bottom: 2rem;
-}
-
-.cm-carousel__viewport {
-	overflow: hidden;
-}
-
-.cm-carousel__track {
-	display: flex;
-	transition: transform 0.6s ease;
-}
-
-.cm-carousel__slide {
-	flex: 0 0 100%;
-	min-width: 100%;
-	padding: 2rem 2rem 0.5rem;
-}
-
-.cm-carousel__media img {
-	width: 100%;
-	max-width: 10rem;
-}
-
-.cm-carousel__subtitle {
-	color: #ffd3c2;
-}
-
-.cm-carousel__controls {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0 1rem 1rem;
-
-	.p-button--base {
-		margin-bottom: 0;
-	}
-}
-
-.cm-carousel__dots {
-	display: flex;
-	gap: 0.75rem;
-}
-
-.cm-carousel__dot {
-	width: 0.75rem;
-	height: 0.75rem;
-	min-width: 0;
-	padding: 0;
-	margin: 0;
-	border-radius: 50%;
-	border: 2px solid #fff;
-	background: transparent;
-	cursor: pointer;
-
-	&[aria-current="true"] {
-		background: $cm-orange;
-		border-color: $cm-orange;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.cm-carousel__track {
-		transition: none;
-	}
-}
-
-// Stats row.
-.cm-stats {
-	.cm-stat__value {
-		font-size: 2.5rem;
-		font-weight: 300;
-		line-height: 1;
-		color: $cm-orange;
-		margin-bottom: 0.5rem;
-	}
-}
-
 .p-media-object--large .p-media-object__image {
 	object-fit: cover;
 	width: 100%;
@@ -347,17 +207,6 @@ html[data-cm-theme="light"] .cm-theme-toggle {
 @media (prefers-reduced-motion: reduce) {
 	.u-zoom-on-hover {
 		transition: none !important;
-	}
-}
-
-.cm-hero__lead {
-	font-size: 1.25rem;
-	line-height: 1.6;
-	max-width: 40em;
-
-	@media (max-width: 619px) {
-		font-size: 1rem;
-		line-height: 1.5;
 	}
 }
 
@@ -385,5 +234,153 @@ html[data-cm-theme="light"] .cm-theme-toggle {
 	.cm-nav-tools--menu {
 		display: flex;
 		padding: 0.75rem 1.5rem 1rem;
+	}
+}
+
+// Home hero slider (in the style of the Hugo draft). All slides share one
+// grid cell, so the hero keeps the height of the tallest slide.
+.cm-slider__stack {
+	display: grid;
+}
+.cm-slider__slide {
+	grid-area: 1 / 1;
+	visibility: hidden;
+
+	&.is-active {
+		visibility: visible;
+
+		.cm-slider__media {
+			animation: cm-slidein-ltr 0.5s ease;
+		}
+		.cm-slider__body {
+			animation: cm-slidein-ttb 0.5s ease;
+		}
+	}
+}
+.cm-slider__media {
+	padding: 1.25rem;
+
+	img {
+		display: block;
+		height: auto;
+		max-width: 190px;
+		width: 100%;
+	}
+}
+.cm-slider__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+}
+.cm-slider__pager {
+	background: var(--vf-color-background-default, #fff);
+	color: var(--vf-color-text-default, #000);
+	padding: 1.5rem 0 0.5rem;
+
+	.p-article-pagination {
+		border: 0;
+		display: flex;
+		justify-content: space-between;
+		margin: 0;
+		padding: 0;
+	}
+	button {
+		background: none;
+		border: 0;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		margin: 0;
+		min-height: 44px;
+		padding-top: 0;
+		padding-bottom: 0;
+		width: auto;
+	}
+	.p-article-pagination__label {
+		display: inline !important;
+	}
+}
+@keyframes cm-slidein-ltr {
+	from {
+		opacity: 0;
+		transform: translateX(-25px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes cm-slidein-ttb {
+	from {
+		opacity: 0;
+		transform: translateY(-25px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.cm-slider__slide.is-active .cm-slider__media,
+	.cm-slider__slide.is-active .cm-slider__body {
+		animation: none;
+	}
+}
+
+// Sponsors & partners (as on the UbuCon Cameroon site).
+.cm-sponsor-logo {
+	margin: 0 0 1rem;
+	padding: 0.5rem;
+
+	img {
+		display: block;
+		max-width: 100%;
+	}
+}
+.cm-sponsor-logo__name {
+	border: 1px solid currentColor;
+	border-color: color-mix(in srgb, currentColor 35%, transparent);
+	display: inline-block;
+	font-size: 1.5rem;
+	font-weight: 300;
+	line-height: 1.3;
+	padding: 1.5rem 2rem;
+}
+
+// Desktop menu: five groups plus the language and theme controls must fit
+// on one line, so links are a little tighter and the site name may wrap
+// on narrower laptop screens.
+@media (min-width: 1036px) {
+	.p-navigation__items > li > .p-navigation__link {
+		padding-left: 0.5rem;
+	}
+	.p-navigation__items[aria-label="Main menu"] {
+		flex-wrap: nowrap;
+	}
+	.cm-nav-tools--desktop {
+		padding-left: 0.5rem;
+	}
+}
+@media (min-width: 1036px) and (max-width: 1379px) {
+	.p-navigation__banner {
+		flex: 0 1 auto;
+		max-width: 15rem;
+	}
+	.p-navigation__logo-title {
+		white-space: normal !important;
+	}
+	.p-navigation__items[aria-label="Main menu"] > li > .p-navigation__link {
+		font-size: 0.875rem;
+	}
+}
+@media (min-width: 1036px) and (max-width: 1199px) {
+	.p-navigation__banner {
+		max-width: 13.5rem;
+	}
+	.p-navigation__items[aria-label="Main menu"] > li > .p-navigation__link {
+		padding-left: 0.25rem;
+	}
+	.cm-nav-tools--desktop {
+		gap: 0.25rem;
 	}
 }

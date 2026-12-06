@@ -78,31 +78,49 @@ export const WebsiteConfig = (lang: keyof typeof ui = defaultLang) => {
       logoSrc: CommunityLogo.src,
       homeHref: translatePath(`/`),
 
+      // Same groups as the Hugo draft; every entry is a real page or channel.
       menu: () => [
         {
-          label: t("nav.ubuntu"),
-          href: translatePath(`/`),
+          label: t("menu.try"),
           items: [
-            {
-              label: t("nav.getUbuntu"),
-              href: translatePath(`/ubuntu/get-ubuntu/`),
-            },
+            { label: t("menu.download"), href: translatePath(`/ubuntu/get-ubuntu/`) },
             { label: t("nav.docs"), href: translatePath(`/ubuntu/docs/`) },
+            { label: t("menu.hardware"), href: "https://ubuntu.com/certified" },
+            { label: t("menu.tutorials"), href: "https://ubuntu.com/tutorials" },
+          ],
+        },
+        {
+          label: t("nav.about"),
+          items: [
+            { label: t("menu.aboutCommunity"), href: translatePath(`/about/`) },
+            { label: t("menu.events"), href: translatePath(`/events/`) },
+            { label: t("menu.sponsors"), href: `${translatePath(`/`)}#sponsors` },
           ],
         },
         {
           label: t("nav.community"),
-          href: translatePath(`/`),
           items: [
-            { label: t("nav.about"), href: translatePath(`/about/`) },
-            { label: t("nav.events"), href: translatePath(`/events/`) },
+            { label: t("menu.forum"), href: community.forum },
             { label: t("nav.chat"), href: translatePath(`/chat/`) },
           ],
         },
         {
-          label: t("nav.contribute"),
-          href: translatePath(`/contribute/`),
-          items: [],
+          label: t("menu.participate"),
+          items: [
+            { label: t("menu.contribute"), href: translatePath(`/contribute/`) },
+            { label: t("menu.translate"), href: "https://launchpad.net/~ubuntu-l10n-fr" },
+            { label: "UbuCon Cameroon", href: lang === "fr" ? community.ubucon.urlFr : community.ubucon.url },
+            { label: t("menu.projects"), href: community.github },
+          ],
+        },
+        {
+          label: t("menu.follow"),
+          items: [
+            { label: "LinkedIn", href: community.linkedin },
+            { label: "WhatsApp", href: community.whatsapp },
+            { label: "GitHub", href: community.github },
+            { label: "Ubuntu Discourse", href: community.forum },
+          ],
         },
       ],
     },

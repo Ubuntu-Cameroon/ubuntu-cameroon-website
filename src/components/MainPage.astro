@@ -18,8 +18,7 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import RssFeedBanner from "@/components/RssFeedBanner.astro";
 import EventsBanner from "@/components/EventsBanner.astro";
 import Sponsors from "@/components/Sponsors.astro";
-import HomeHero from "@/components/HomeHero.astro";
-import EventHighlight from "@/components/EventHighlight.astro";
+import HeroSlider from "@/components/HeroSlider.astro";
 import GetInvolved from "@/components/GetInvolved.astro";
 ---
 
@@ -27,10 +26,7 @@ import GetInvolved from "@/components/GetInvolved.astro";
     description={config.metadata.description}
     bodyClass="is-dark"
 >
-    <HomeHero />
-    <section class="p-section p-strip is-dark" data-theme="base">
-        <EventHighlight />
-    </section>
+    <HeroSlider />
     <section class="p-section p-strip is-light" data-theme="invert">
         <div class="p-section--shallow">
             <div class="grid-row">
