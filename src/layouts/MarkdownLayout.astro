@@ -18,7 +18,6 @@ const { frontmatter } = Astro.props;
 <PageLayout title={frontmatter.title} description={frontmatter.description}>
 <div class="p-strip is-light cm-page-header" data-theme="invert">
         <div class="grid-row">
-            <div class="cm-flag-stripe is-short" aria-hidden="true"></div>
             <h1>{frontmatter.title}</h1>
             <p class="p-heading--4">{frontmatter.description}</p>
         </div>

@@ -2,12 +2,11 @@
 import { community } from "@/config";
 import { languages } from "@/i18n/ui";
 import { useTranslations } from "@/i18n/utils";
-import UbuConLogo from "@/assets/UbuConCameroon.svg";
+import SlideCarousel from "@/components/SlideCarousel.astro";
 import { sponsors } from "@/data/sponsors";
 
 const lang = (Astro.currentLocale ?? "en") as keyof typeof languages;
 const t = useTranslations(lang);
-const ubuconUrl = lang === "fr" ? community.ubucon.urlFr : community.ubucon.url;
 
 // Figures from the UbuCon × PyCon Cameroon 2026 recap
 // (https://cm.pycon.org/report and https://2026.ubuntu-cm.org).
@@ -19,33 +18,7 @@ const stats = [
 ];
 ---
 
-<div class="row">
-    <div class="col-12">
-        <div class="cm-event-banner is-dark">
-            <div class="row">
-                <div class="col-3 col-medium-2">
-                    <img
-                        class="cm-event-banner__logo"
-                        src={UbuConLogo.src}
-                        alt=""
-                        width="160"
-                        height="160"
-                        loading="lazy"
-                    />
-                </div>
-                <div class="col-9 col-medium-4">
-                    <p class="p-text--small-caps">{t("banner.latestEvent")}</p>
-                    <h2>{t("home.events.lastEventName")}</h2>
-                    <p class="p-heading--4">{t("home.events.lastEventWhen")}</p>
-                    <div class="p-cta-block">
-                        <a class="p-button--positive" href={ubuconUrl}>{t("home.events.lastEventSite")}</a>
-                        <a class="p-button" href={community.ubucon.report}>{t("home.events.lastEventReport")}</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<SlideCarousel />
 <div class="row cm-stats u-sv3">
     <div class="col-12">
         <h2 class="p-heading--4 u-sv2">{t("stats.title")}</h2>

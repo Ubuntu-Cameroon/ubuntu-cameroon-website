@@ -13,9 +13,6 @@
 @include vf-p-icon-help;
 
 $cm-orange: #e95420;
-$cm-green: #007a5e;
-$cm-red: #ce1126;
-$cm-yellow: #fcd116;
 
 body {
 	font-family: "Ubuntu variable", Ubuntu, -apple-system, Segoe UI, Roboto, Oxygen, Cantarell, Fira Sans, Droid Sans, "Helvetica Neue", sans-serif;
@@ -40,24 +37,8 @@ body {
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
-	outline: 3px solid $cm-yellow;
+	outline: 3px solid $cm-orange;
 	outline-offset: 2px;
-}
-
-// Cameroon flag stripe: green, red, yellow.
-.cm-flag-stripe {
-	height: 4px;
-	background: linear-gradient(
-		to right,
-		$cm-green 0 33.333%,
-		$cm-red 33.333% 66.666%,
-		$cm-yellow 66.666% 100%
-	);
-
-	&.is-short {
-		width: 6rem;
-		margin-bottom: 1.5rem;
-	}
 }
 
 // Theme toggle in the navigation.
@@ -131,22 +112,75 @@ button:focus-visible,
 	padding-top: 0;
 }
 
-// Prominent event banner.
-.cm-event-banner {
+// Rotating highlight cards ("moving card").
+.cm-carousel {
 	position: relative;
-	overflow: hidden;
 	background: linear-gradient(120deg, #2c2c2c 0%, #3b1a12 60%, #5e2311 100%);
 	color: #fff;
 	border-left: 6px solid $cm-orange;
-	padding: 2rem;
+	margin-bottom: 2rem;
+}
 
-	.cm-event-banner__logo {
-		width: 100%;
-		max-width: 10rem;
+.cm-carousel__viewport {
+	overflow: hidden;
+}
+
+.cm-carousel__track {
+	display: flex;
+	transition: transform 0.6s ease;
+}
+
+.cm-carousel__slide {
+	flex: 0 0 100%;
+	min-width: 100%;
+	padding: 2rem 2rem 0.5rem;
+}
+
+.cm-carousel__media img {
+	width: 100%;
+	max-width: 10rem;
+}
+
+.cm-carousel__subtitle {
+	color: #ffd3c2;
+}
+
+.cm-carousel__controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 1rem 1rem;
+
+	.p-button--base {
+		margin-bottom: 0;
 	}
+}
 
-	.p-heading--2 {
-		color: #ffd3c2;
+.cm-carousel__dots {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.cm-carousel__dot {
+	width: 0.75rem;
+	height: 0.75rem;
+	min-width: 0;
+	padding: 0;
+	margin: 0;
+	border-radius: 50%;
+	border: 2px solid #fff;
+	background: transparent;
+	cursor: pointer;
+
+	&[aria-current="true"] {
+		background: $cm-orange;
+		border-color: $cm-orange;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cm-carousel__track {
+		transition: none;
 	}
 }
 

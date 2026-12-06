@@ -1,0 +1,244 @@
+---
+import { community } from "@/config";
+import { languages } from "@/i18n/ui";
+import { useTranslatedPath } from "@/i18n/utils";
+import UbuConLogo from "@/assets/UbuConCameroon.svg";
+import ReleaseImage from "@/assets/ubuntu-26-04.svg";
+import CommunitySymbol from "@/assets/UbuntuCmSymbolWhite.svg";
+
+const lang = (Astro.currentLocale ?? "en") as keyof typeof languages;
+const translatePath = useTranslatedPath(lang);
+const fr = lang === "fr";
+
+type Slide = {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    text: string;
+    image: string;
+    buttons: { label: string; href: string; primary?: boolean }[];
+};
+
+const slides: Slide[] = [
+    {
+        eyebrow: fr ? "Dernier événement" : "Latest event",
+        title: "UbuCon × PyCon Cameroon 2026",
+        subtitle: fr
+            ? "17–19 septembre 2026 · Girafe Hôtel, Yaoundé"
+            : "September 17–19, 2026 · Girafe Hôtel, Yaoundé",
+        text: fr
+            ? "UbuCon Cameroon s’est associée à la première PyCon Cameroon pour trois jours, dont une journée entière consacrée à Ubuntu et au logiciel libre."
+            : "UbuCon Cameroon joined forces with the first PyCon Cameroon for three days, with a full day dedicated to Ubuntu and open source.",
+        image: UbuConLogo.src,
+        buttons: [
+            {
+                label: fr ? "Site de l’événement" : "Event website",
+                href: fr ? community.ubucon.urlFr : community.ubucon.url,
+                primary: true,
+            },
+            {
+                label: fr ? "Lire le compte rendu (anglais)" : "Read the event report",
+                href: community.ubucon.report,
+            },
+        ],
+    },
+    {
+        eyebrow: fr ? "Nouvelle version LTS" : "Latest LTS release",
+        title: "Ubuntu 26.04 LTS",
+        subtitle: "Resolute Raccoon",
+        text: fr
+            ? "La dernière version à support étendu d’Ubuntu, avec cinq ans de mises à jour de sécurité gratuites, pour votre ordinateur, votre serveur ou le cloud."
+            : "The latest long-term support release of Ubuntu, with five years of free security updates, for your desktop, server or cloud.",
+        image: ReleaseImage.src,
+        buttons: [
+            {
+                label: fr ? "Télécharger" : "Download",
+                href: translatePath("/ubuntu/get-ubuntu/"),
+                primary: true,
+            },
+        ],
+    },
+    {
+        eyebrow: fr ? "Communauté" : "Community",
+        title: fr ? "Rejoignez la communauté" : "Join the community",
+        subtitle: fr ? "En français et en anglais" : "In English and in French",
+        text: fr
+            ? "Posez vos questions, partagez vos astuces et rencontrez d’autres utilisateurs d’Ubuntu au Cameroun sur WhatsApp et Ubuntu Discourse."
+            : "Ask questions, share tips and meet other Ubuntu users in Cameroon on WhatsApp and Ubuntu Discourse.",
+        image: CommunitySymbol.src,
+        buttons: [
+            { label: "WhatsApp", href: community.whatsapp, primary: true },
+            { label: "Ubuntu Discourse", href: community.forum },
+        ],
+    },
+];
+
+const labels = {
+    region: fr ? "À la une" : "Highlights",
+    prev: fr ? "Diapositive précédente" : "Previous slide",
+    next: fr ? "Diapositive suivante" : "Next slide",
+    prevShort: fr ? "Précédent" : "Previous",
+    nextShort: fr ? "Suivant" : "Next",
+    goTo: fr ? "Aller à la diapositive" : "Go to slide",
+    of: fr ? "sur" : "of",
+};
+---
+
+<div class="row">
+    <div class="col-12">
+        <section
+            class="cm-carousel is-dark"
+            aria-roledescription="carousel"
+            aria-label={labels.region}
+            data-carousel
+            data-of={labels.of}
+        >
+            <div class="cm-carousel__viewport">
+                <div class="cm-carousel__track" data-track>
+                    {slides.map((slide, i) => (
+                        <div
+                            class="cm-carousel__slide"
+                            role="group"
+                            aria-roledescription="slide"
+                            aria-label={`${i + 1} ${labels.of} ${slides.length}`}
+                            aria-hidden={i === 0 ? "false" : "true"}
+                            data-slide
+                        >
+                            <div class="row">
+                                <div class="col-3 col-medium-2 cm-carousel__media">
+                                    <img src={slide.image} alt="" width="160" height="160" loading={i === 0 ? "eager" : "lazy"} />
+                                </div>
+                                <div class="col-9 col-medium-4">
+                                    <p class="p-text--small-caps">{slide.eyebrow}</p>
+                                    <h2 class="u-no-margin--bottom">{slide.title}</h2>
+                                    <p class="p-heading--4 cm-carousel__subtitle">{slide.subtitle}</p>
+                                    <p>{slide.text}</p>
+                                    <div class="p-cta-block">
+                                        {slide.buttons.map((b) => (
+                                            <a
+                                                class={b.primary ? "p-button--positive" : "p-button"}
+                                                href={b.href}
+                                                tabindex={i === 0 ? undefined : "-1"}
+                                            >
+                                                {b.label}
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div class="cm-carousel__controls">
+                <button type="button" class="p-button--base has-icon" data-prev aria-label={labels.prev}>
+                    <i class="p-icon--chevron-left" aria-hidden="true"></i><span>{labels.prevShort}</span>
+                </button>
+                <div class="cm-carousel__dots">
+                    {slides.map((_, i) => (
+                        <button
+                            type="button"
+                            class="cm-carousel__dot"
+                            data-dot={i}
+                            aria-label={`${labels.goTo} ${i + 1}`}
+                            aria-current={i === 0 ? "true" : "false"}
+                        />
+                    ))}
+                </div>
+                <button type="button" class="p-button--base has-icon" data-next aria-label={labels.next}>
+                    <span>{labels.nextShort}</span><i class="p-icon--chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+            <p class="u-off-screen" aria-live="polite" data-live></p>
+        </section>
+    </div>
+</div>
+
+<script>
+    // Rotating highlight cards. Auto-advance every 6 s, pause while the
+    // carousel is hovered or has keyboard focus, and never auto-advance
+    // when the visitor prefers reduced motion.
+    const INTERVAL = 6000;
+    document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+        const track = root.querySelector<HTMLElement>("[data-track]")!;
+        const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-slide]"));
+        const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dot]"));
+        const live = root.querySelector<HTMLElement>("[data-live]")!;
+        const of = root.dataset.of ?? "of";
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let index = 0;
+        let timer: number | undefined;
+        let hovered = false;
+        let focused = false;
+
+        function show(next: number, announce: boolean) {
+            index = (next + slides.length) % slides.length;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            slides.forEach((slide, i) => {
+                const active = i === index;
+                slide.setAttribute("aria-hidden", active ? "false" : "true");
+                slide.querySelectorAll("a").forEach((a) => {
+                    if (active) a.removeAttribute("tabindex");
+                    else a.setAttribute("tabindex", "-1");
+                });
+            });
+            dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
+            if (announce) {
+                const title = slides[index].querySelector("h2")?.textContent ?? "";
+                live.textContent = `${index + 1} ${of} ${slides.length}: ${title}`;
+            }
+        }
+
+        function stop() {
+            if (timer !== undefined) window.clearInterval(timer);
+            timer = undefined;
+        }
+        function start() {
+            stop();
+            if (reduceMotion.matches || hovered || focused) return;
+            timer = window.setInterval(() => show(index + 1, false), INTERVAL);
+        }
+
+        root.querySelector("[data-prev]")?.addEventListener("click", () => {
+            show(index - 1, true);
+            start();
+        });
+        root.querySelector("[data-next]")?.addEventListener("click", () => {
+            show(index + 1, true);
+            start();
+        });
+        dots.forEach((dot, i) =>
+            dot.addEventListener("click", () => {
+                show(i, true);
+                start();
+            }),
+        );
+        root.addEventListener("mouseenter", () => {
+            hovered = true;
+            stop();
+        });
+        root.addEventListener("mouseleave", () => {
+            hovered = false;
+            start();
+        });
+        root.addEventListener("focusin", () => {
+            focused = true;
+            stop();
+        });
+        root.addEventListener("focusout", (e) => {
+            if (!root.contains(e.relatedTarget as Node)) {
+                focused = false;
+                start();
+            }
+        });
+        root.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") show(index - 1, true);
+            if (e.key === "ArrowRight") show(index + 1, true);
+        });
+        reduceMotion.addEventListener("change", start);
+        document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+
+        show(0, false);
+        start();
+    });
+</script>
