@@ -10,14 +10,18 @@ import FriendsPhoto from "@/assets/photos/ubucon-friends.jpg";
 import HallPhoto from "@/assets/photos/hall.jpg";
 import GroupPhoto from "@/assets/photos/ubucon-group.jpg";
 import WorkshopPhoto from "@/assets/photos/ubucon-workshop.jpg";
+import KeynotePhoto from "@/assets/photos/ubucon-keynote.jpg";
+import RoomPhoto from "@/assets/photos/ubucon-room.jpg";
+import PhotoMatrix from "@/components/PhotoMatrix.astro";
 ---
 
 <PageLayout
     title="À propos de la communauté"
     description="Qui nous sommes, ce que nous avons fait et comment rejoindre la Communauté Ubuntu Cameroun."
     bodyClass="is-dark"
+    image={GroupPhoto.src}
 >
-    <section class="p-section--hero p-strip is-dark">
+    <section class="p-section--hero p-strip is-dark" data-theme="base">
         <div class="row--50-50-on-large">
             <div class="col">
                 <h1 class="u-no-margin--bottom">À propos de la communauté</h1>
@@ -40,7 +44,7 @@ import WorkshopPhoto from "@/assets/photos/ubucon-workshop.jpg";
             </div>
         </div>
     </section>
-    <section class="p-section--hero p-strip is-dark">
+    <section class="p-section--hero p-strip is-dark" data-theme="base">
         <HeroPhotoOnRight
             title="Communauté Ubuntu Cameroun"
             imageSrc={UbuntuCameroonLogo.src}
@@ -110,5 +114,44 @@ import WorkshopPhoto from "@/assets/photos/ubucon-workshop.jpg";
             l’étranger. Après UbuCon, le groupe de discussion Brésil-Cameroun a
             été lancé sur Discourse pour poursuivre les échanges.
         </HeroPhotoOnRight>
+    </section>
+    <section class="p-section p-strip is-light" data-theme="invert">
+        <PhotoMatrix
+            title="Événements, échanges et apprentissage"
+            intro="Au-delà de l’écran, nous nous rencontrons, collaborons avec d’autres communautés et apprenons ensemble."
+            cards={[
+            {
+                image: RoomPhoto,
+                title: "Événements",
+                text: "D’UbuCon Cameroon aux rencontres et ateliers, nos événements sont ouverts à toutes et à tous, en français et en anglais.",
+                buttonLabel: "Voir les événements",
+                buttonHref: "/fr/events/",
+            },
+            {
+                image: KeynotePhoto,
+                title: "Collaborer avec d’autres communautés",
+                text: "Nous avons organisé UbuCon × PyCon Cameroon 2026 avec la communauté Python et restons en contact avec des communautés Ubuntu à l’étranger.",
+                buttonLabel: "PyCon Cameroon",
+                buttonHref: community.pyconCameroon,
+            },
+            {
+                image: WorkshopPhoto,
+                title: "Groupes d’étude et contributions",
+                text: "Apprenez Ubuntu et le logiciel libre ensemble, et faites votre première contribution : traduction, tests ou documentation.",
+                buttonLabel: "Comment contribuer",
+                buttonHref: "/fr/contribute/",
+            },
+            ]}
+        />
+    </section>
+    <section class="p-section p-strip is-dark" data-theme="base">
+        <div class="row">
+            <div class="col-8">
+                <div class="cm-flag-stripe is-short" aria-hidden="true"></div>
+                <h2>Devenir organisateur de la communauté</h2>
+                <p>Nos organisateurs sont des bénévoles passionnés par Ubuntu, Linux et le logiciel libre. Si vous souhaitez aider à animer des événements, des espaces de discussion ou des projets, écrivez-nous.</p>
+                <a class="p-button--positive" href={`mailto:${community.email}`}>Devenir organisateur</a>
+            </div>
+        </div>
     </section>
 </PageLayout>

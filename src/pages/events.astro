@@ -7,14 +7,16 @@ import EventsBanner from "@/components/EventsBanner.astro";
 import HeroPhotoOnRight from "@/components/HeroPhotoOnRight.astro";
 import EventCards from "@/components/EventCards.astro";
 import RoomPhoto from "@/assets/photos/ubucon-room.jpg";
+import HallPhoto from "@/assets/photos/hall.jpg";
 ---
 
 <PageLayout
     title="Events"
     description="Join Ubuntu Cameroon events: UbuCon Cameroon, meetups, install parties and workshops."
     bodyClass="is-dark"
+    image={HallPhoto.src}
 >
-    <section class="p-section--hero p-strip is-dark">
+    <section class="p-section--hero p-strip is-dark" data-theme="base">
         <div class="row--50-50-on-large">
             <div class="col">
                 <h1 class="u-no-margin--bottom">Join our events</h1>
@@ -38,7 +40,7 @@ import RoomPhoto from "@/assets/photos/ubucon-room.jpg";
             </div>
         </div>
     </section>
-    <section class="p-section p-strip is-dark">
+    <section class="p-section p-strip is-dark" data-theme="base">
         <EventsBanner />
 
         <HeroPhotoOnRight
@@ -60,6 +62,8 @@ import RoomPhoto from "@/assets/photos/ubucon-room.jpg";
             highlights and photos.
         </HeroPhotoOnRight>
 
+    </section>
+    <section class="p-section p-strip is-light" data-theme="invert">
         <EventCards
             title="Other events"
             cards={[

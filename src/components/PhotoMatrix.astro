@@ -1,0 +1,43 @@
+---
+interface Props {
+    title: string;
+    intro: string;
+    cards: {
+        image: ImageMetadata;
+        title: string;
+        text: string;
+        buttonLabel?: string;
+        buttonHref?: string;
+    }[];
+}
+const { title, intro, cards } = Astro.props;
+---
+
+<div class="row">
+    <div class="col-12">
+        <h2>{title}</h2>
+        <p>{intro}</p>
+    </div>
+</div>
+<div class="row">
+    {cards.map((card) => (
+        <div class="col-4 col-medium-2">
+            <div class="p-image-container--3-2 is-cover u-sv2" style="overflow: hidden;">
+                <img
+                    class="p-image-container__image u-zoom-on-hover"
+                    src={card.image.src}
+                    width={card.image.width}
+                    height={card.image.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                />
+            </div>
+            <h3 class="p-heading--4">{card.title}</h3>
+            <p>{card.text}</p>
+            {card.buttonLabel && (
+                <a class="p-button" href={card.buttonHref}>{card.buttonLabel}</a>
+            )}
+        </div>
+    ))}
+</div>

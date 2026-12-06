@@ -10,14 +10,18 @@ import FriendsPhoto from "@/assets/photos/ubucon-friends.jpg";
 import HallPhoto from "@/assets/photos/hall.jpg";
 import GroupPhoto from "@/assets/photos/ubucon-group.jpg";
 import WorkshopPhoto from "@/assets/photos/ubucon-workshop.jpg";
+import KeynotePhoto from "@/assets/photos/ubucon-keynote.jpg";
+import RoomPhoto from "@/assets/photos/ubucon-room.jpg";
+import PhotoMatrix from "@/components/PhotoMatrix.astro";
 ---
 
 <PageLayout
     title="About the community"
     description="Who we are, what we have done and how to join the Ubuntu Cameroon Community."
     bodyClass="is-dark"
+    image={GroupPhoto.src}
 >
-    <section class="p-section--hero p-strip is-dark">
+    <section class="p-section--hero p-strip is-dark" data-theme="base">
         <div class="row--50-50-on-large">
             <div class="col">
                 <h1 class="u-no-margin--bottom">About the Community</h1>
@@ -40,7 +44,7 @@ import WorkshopPhoto from "@/assets/photos/ubucon-workshop.jpg";
             </div>
         </div>
     </section>
-    <section class="p-section--hero p-strip is-dark">
+    <section class="p-section--hero p-strip is-dark" data-theme="base">
         <HeroPhotoOnRight
             title="Ubuntu Cameroon Community"
             imageSrc={UbuntuCameroonLogo.src}
@@ -107,5 +111,44 @@ import WorkshopPhoto from "@/assets/photos/ubucon-workshop.jpg";
             the Brazilian-Cameroonian Discussion Group started on Discourse to
             keep the conversation going.
         </HeroPhotoOnRight>
+    </section>
+    <section class="p-section p-strip is-light" data-theme="invert">
+        <PhotoMatrix
+            title="Events, exchange and learning together"
+            intro="Beyond the screen, we meet in person, work with other communities and learn together."
+            cards={[
+            {
+                image: RoomPhoto,
+                title: "Events",
+                text: "From UbuCon Cameroon to meetups and workshops, our events are open to everyone, in English and in French.",
+                buttonLabel: "See events",
+                buttonHref: "/events/",
+            },
+            {
+                image: KeynotePhoto,
+                title: "Working with other communities",
+                text: "We organised UbuCon × PyCon Cameroon 2026 with the Python community and keep in touch with Ubuntu communities abroad.",
+                buttonLabel: "PyCon Cameroon",
+                buttonHref: community.pyconCameroon,
+            },
+            {
+                image: WorkshopPhoto,
+                title: "Study groups and contributing",
+                text: "Learn Ubuntu and open source together, and make your first contribution through translation, testing or documentation.",
+                buttonLabel: "How to contribute",
+                buttonHref: "/contribute/",
+            },
+            ]}
+        />
+    </section>
+    <section class="p-section p-strip is-dark" data-theme="base">
+        <div class="row">
+            <div class="col-8">
+                <div class="cm-flag-stripe is-short" aria-hidden="true"></div>
+                <h2>Become a community organiser</h2>
+                <p>Our organisers are volunteers who care about Ubuntu, Linux and open source. If you would like to help run events, channels or projects, we would love to hear from you.</p>
+                <a class="p-button--positive" href={`mailto:${community.email}`}>Get involved as an organiser</a>
+            </div>
+        </div>
     </section>
 </PageLayout>

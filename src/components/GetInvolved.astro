@@ -1,0 +1,80 @@
+---
+import { WebsiteConfig, community } from "@/config";
+import { languages } from "@/i18n/ui";
+import { useTranslations, useTranslatedPath } from "@/i18n/utils";
+
+const lang = (Astro.currentLocale ?? "en") as keyof typeof languages;
+const config = WebsiteConfig(lang);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const ubuconUrl = lang === "fr" ? community.ubucon.urlFr : community.ubucon.url;
+
+const blocks = [
+    {
+        icons: ["p-icon--comments", "p-icon--help"],
+        title: t("involved.help.title"),
+        links: [
+            { label: t("involved.help.forum"), href: community.forum },
+            { label: t("involved.help.chat"), href: translatePath("/chat/") },
+            { label: t("involved.help.docs"), href: translatePath("/ubuntu/docs/") },
+        ],
+    },
+    {
+        icons: ["p-icon--user-group", "p-icon--exposed"],
+        title: t("involved.events.title"),
+        links: [
+            { label: t("involved.events.events"), href: translatePath("/events/") },
+            { label: t("involved.events.ubucon"), href: ubuconUrl },
+            { label: t("involved.events.pycon"), href: community.pyconCameroon },
+        ],
+    },
+    {
+        icons: ["p-icon--code", "p-icon--topic"],
+        title: t("involved.learn.title"),
+        links: [
+            { label: t("involved.learn.contribute"), href: translatePath("/contribute/") },
+            { label: t("involved.learn.translate"), href: "https://launchpad.net/~ubuntu-l10n-fr" },
+            { label: t("involved.learn.github"), href: community.github },
+        ],
+    },
+    {
+        icons: ["p-icon--share"],
+        title: t("involved.follow.title"),
+        links: [
+            ...config.socialMedia,
+            { label: t("involved.email"), href: `mailto:${community.email}` },
+        ],
+    },
+];
+---
+
+<div class="row">
+    <hr class="p-rule" />
+    <div class="col-12">
+        <h2>{t("home.community.title")}</h2>
+        <p>
+            {t("home.community.about")}{" "}
+            <a href={translatePath("/about/")}>{t("home.community.aboutLink")}</a>
+        </p>
+    </div>
+</div>
+<div class="row">
+    {blocks.map((block) => (
+        <div class="col-3 col-medium-3">
+            <h3 class="p-heading--4">
+                {block.icons.map((icon) => (
+                    <i class={icon} aria-hidden="true" />
+                ))}
+                <br />
+                {block.title}
+            </h3>
+            <ul class="p-list--divided">
+                {block.links.map((link) => (
+                    <li class="p-list__item is-ticked">
+                        <a href={link.href}>{link.label}</a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    ))}
+</div>

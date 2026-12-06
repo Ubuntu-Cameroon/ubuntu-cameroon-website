@@ -18,38 +18,20 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import RssFeedBanner from "@/components/RssFeedBanner.astro";
 import EventsBanner from "@/components/EventsBanner.astro";
 import Sponsors from "@/components/Sponsors.astro";
+import HomeHero from "@/components/HomeHero.astro";
+import EventHighlight from "@/components/EventHighlight.astro";
+import GetInvolved from "@/components/GetInvolved.astro";
 ---
 
 <PageLayout
-    title={config.metadata.title}
     description={config.metadata.description}
     bodyClass="is-dark"
 >
-    <section class="p-section--hero p-strip is-dark">
-        <div class="row--50-50-on-large">
-            <div class="col">
-                <h1 class="u-no-margin--bottom">
-                    {config.metadata.title}
-                </h1>
-            </div>
-            <div class="col">
-                <div class="p-section--shallow">
-                    <p>
-                        {config.metadata.description}
-                    </p>
-                </div>
-            </div>
-            <div class="p-image-container--cinematic is-cover">
-                <img
-                    class="p-image-container__image"
-                    src={config.mainPage.heroImageSrc}
-                    alt={t("website.title")}
-                />
-            </div>
-        </div>
+    <HomeHero />
+    <section class="p-section p-strip is-dark" data-theme="base">
+        <EventHighlight />
     </section>
-    <section class="p-section p-strip is-dark">
-        <hr class="p-rule is-fixed-width" />
+    <section class="p-section p-strip is-light" data-theme="invert">
         <div class="p-section--shallow">
             <div class="grid-row">
                 <div class="grid-col-4">
@@ -70,7 +52,7 @@ import Sponsors from "@/components/Sponsors.astro";
                                     class="p-image-container--16-9 is-highlighted"
                                 >
                                     <img
-                                        class="p-image-container__image"
+                                        class="p-image-container__image" loading="lazy" decoding="async"
                                         src={UbuntuDesktopImage.src}
                                         alt=""
                                         width="432"
@@ -87,7 +69,7 @@ import Sponsors from "@/components/Sponsors.astro";
                                     class="p-image-container--16-9 is-highlighted"
                                 >
                                     <img
-                                        class="p-image-container__image"
+                                        class="p-image-container__image" loading="lazy" decoding="async"
                                         src={UbuntuServer.src}
                                         alt=""
                                         width="222"
@@ -104,7 +86,7 @@ import Sponsors from "@/components/Sponsors.astro";
                                     class="p-image-container--16-9 is-highlighted"
                                 >
                                     <img
-                                        class="p-image-container__image"
+                                        class="p-image-container__image" loading="lazy" decoding="async"
                                         src={UbuntuWslImage.src}
                                         alt=""
                                         width="240"
@@ -121,7 +103,7 @@ import Sponsors from "@/components/Sponsors.astro";
                                     class="p-image-container--16-9 is-highlighted"
                                 >
                                     <img
-                                        class="p-image-container__image"
+                                        class="p-image-container__image" loading="lazy" decoding="async"
                                         src={UbuntuCloud.src}
                                         alt=""
                                         width="330"
@@ -138,7 +120,7 @@ import Sponsors from "@/components/Sponsors.astro";
                                     class="p-image-container--16-9 is-highlighted"
                                 >
                                     <img
-                                        class="p-image-container__image"
+                                        class="p-image-container__image" loading="lazy" decoding="async"
                                         src={UbuntuContainer.src}
                                         alt=""
                                         width="294"
@@ -158,7 +140,7 @@ import Sponsors from "@/components/Sponsors.astro";
                                     class="p-image-container--16-9 is-highlighted"
                                 >
                                     <img
-                                        class="p-image-container__image"
+                                        class="p-image-container__image" loading="lazy" decoding="async"
                                         src={UbuntuEmbeddedShowcaseImage.src}
                                         alt=""
                                         width="432"
@@ -174,153 +156,14 @@ import Sponsors from "@/components/Sponsors.astro";
             </div>
         </div>
     </section>
-    <section class="p-section p-strip is-dark">
+    <section class="p-section p-strip is-dark" data-theme="base">
         <RssFeedBanner />
         <EventsBanner />
     </section>
-    <section class="p-section p-strip is-dark">
-        <div class="p-section u-fixed-width">
-            <hr class="p-rule" />
-            <div class="p-section--shallow">
-                <div class="u-fixed-width">
-                    <h2>{t("home.community.title")}</h2>
-                </div>
-
-                <div class="grid-row">
-                    <div class="grid-col-4 grid-col-start-large-5">
-                        <p>
-                            {t("home.community.about")}{" "}
-                            <a href={translatePath("/about/")}>{t("home.community.aboutLink")}</a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="p-section--shallow">
-                <div class="grid-row">
-                    <div class="grid-col-2 grid-col-start-large-3">
-                        <h3 class="p-heading--5">
-                            {t("home.community.online.title")}
-                        </h3>
-                    </div>
-
-                    <div class="grid-col-4">
-                        <ul class="p-inline-list--middot">
-                            <li class="p-inline-list__item">
-                                <a href={config.links.forum}>
-                                    {t("home.community.online.forum")}
-                                </a>
-                            </li>
-                            <li class="p-inline-list__item">
-                                <a href={translatePath("/chat/")}>
-                                    {t("home.community.online.chat")}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="grid-row">
-                    <div class="grid-col-6 grid-col-start-large-3">
-                        <hr class="is-muted" />
-                    </div>
-                </div>
-                <div class="grid-row">
-                    <div class="grid-col-2 grid-col-start-large-3">
-                        <h3 class="p-heading--5">
-                            {t("home.community.offline.title")}
-                        </h3>
-                    </div>
-
-                    <div class="grid-col-4">
-                        <ul class="p-inline-list--middot">
-                            <li class="p-inline-list__item">
-                                <a href={translatePath("/events/")}
-                                    >{t("home.community.offline.events")}</a
-                                >
-                            </li>
-                            <li class="p-inline-list__item">
-                                {t("home.community.offline.meetups")}
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="grid-row">
-                    <div class="grid-col-6 grid-col-start-large-3">
-                        <hr class="is-muted" />
-                    </div>
-                </div>
-                <div class="grid-row">
-                    <div class="grid-col-2 grid-col-start-large-3">
-                        <h3 class="p-heading--5">
-                            {t("home.community.resources.title")}
-                        </h3>
-                    </div>
-
-                    <div class="grid-col-4">
-                        <p>
-                            <a href={translatePath("/ubuntu/docs/")}
-                                >{t("home.community.resources.docs")}</a
-                            >
-                        </p>
-                    </div>
-                </div>
-                <div class="grid-row">
-                    <div class="grid-col-6 grid-col-start-large-3">
-                        <hr class="is-muted" />
-                    </div>
-                </div>
-                <div class="grid-row">
-                    <div class="grid-col-2 grid-col-start-large-3">
-                        <h3 class="p-heading--5">
-                            {t("home.community.contribute.title")}
-                        </h3>
-                    </div>
-
-                    <div class="grid-col-4">
-                        <ul class="p-inline-list--middot">
-                            <li class="p-inline-list__item">
-                                <a href={translatePath("/contribute/")}>
-                                    {t("home.community.contribute.dev")}
-                                </a>
-                            </li>
-                            <li class="p-inline-list__item">
-                                <a href={translatePath("/contribute/")}>
-                                    {t("home.community.contribute.financial")}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="grid-row">
-                        <div class="grid-col-6 grid-col-start-large-3">
-                            <hr class="is-muted" />
-                        </div>
-                    </div>
-                    <div class="grid-row">
-                        <div class="grid-col-2 grid-col-start-large-3">
-                            <h3 class="p-heading--5">
-                                {t("home.community.follow.title")}
-                            </h3>
-                        </div>
-
-                        <div class="grid-col-4">
-                            <ul class="p-inline-list--middot">
-                                {config.socialMedia.map((item) => (
-                                    <li class="p-inline-list__item">
-                                        <a href={item.href} target="_blank" rel="noopener">{item.label}</a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="grid-row">
-                        <div class="grid-col-6 grid-col-start-large-3">
-                            <hr class="is-muted" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <section class="p-section p-strip is-dark">
-                <Sponsors />
-            </section>
-        </div>
+    <section class="p-section p-strip is-light" data-theme="invert">
+        <GetInvolved />
+    </section>
+    <section class="p-section p-strip is-dark" data-theme="base">
+        <Sponsors />
     </section>
 </PageLayout>

@@ -1,86 +1,129 @@
 ---
 import "@/styles/global.scss";
 import { WebsiteConfig } from "@/config";
-import { languages } from "@/i18n/ui";
+import { languages, defaultLang } from "@/i18n/ui";
+import { getUrlWithoutLang, useTranslations } from "@/i18n/utils";
 
 interface Props {
     title?: string;
     description?: string;
-    openGraph?: Partial<{
-        title: string;
-        siteName: string;
-        url: string;
-        description: string;
-        type: string;
-        image: string;
-    }>;
-    twitter?: Partial<{
-        card: string;
-        site: string;
-        title: string;
-        description: string;
-        image: string;
-    }>;
+    image?: string;
     bodyClass?: string;
 }
 
-const { title, description, openGraph, twitter, bodyClass } = Astro.props as Props;
-const lang = Astro.currentLocale ?? "en";
-const config = WebsiteConfig(lang as keyof typeof languages);
+const { title, description, image } = Astro.props as Props;
+const lang = (Astro.currentLocale ?? defaultLang) as keyof typeof languages;
+const config = WebsiteConfig(lang);
+const t = useTranslations(lang);
+const siteUrl = config.metadata.openGraph.url;
+
 const metaTitle = title
     ? `${title} | ${config.metadata.title}`
     : config.metadata.title;
 const metaDescription = description ?? config.metadata.description;
-const og = {
-    ...config.metadata.openGraph,
-    title: metaTitle,
-    description: metaDescription,
-    ...(openGraph ?? {}),
-};
-const tw = {
-    ...config.metadata.twitter,
-    title: metaTitle,
-    description: metaDescription,
-    ...(twitter ?? {}),
-};
+const ogImage = image ? `${siteUrl}${image}` : config.metadata.openGraph.image;
+
+// Canonical URL of this page and of its translations.
+const { path } = getUrlWithoutLang(Astro.url);
+const pathFor = (l: string) => (l === defaultLang ? path : `/${l}${path}`);
+const canonical = `${siteUrl}${pathFor(lang)}`;
+const ogLocale = { en: "en_US", fr: "fr_FR" } as const;
 ---
 
 <!doctype html>
 <html lang={lang}>
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content={metaDescription} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link
-            rel="icon"
-            type="image/svg+xml"
-            href={config.metadata.faviconSrc}
-        />
-        <meta property="og:title" content={og.title} />
-        <meta property="og:site_name" content={og.siteName} />
-        <meta property="og:url" content={og.url} />
-        <meta property="og:description" content={og.description} />
-        <meta property="og:type" content={og.type} />
-        <meta property="og:image" content={og.image} />
-
-        <meta name="twitter:card" content={tw.card} />
-        {tw.site && <meta name="twitter:site" content={tw.site} />}
-        <meta name="twitter:title" content={tw.title} />
-        <meta name="twitter:description" content={tw.description} />
-        <meta name="twitter:image" content={tw.image} />
-        <meta name="generator" content={Astro.generator} />
         <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <link rel="canonical" href={canonical} />
+        {Object.keys(languages).map((l) => (
+            <link rel="alternate" hreflang={l} href={`${siteUrl}${pathFor(l)}`} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={`${siteUrl}${pathFor(defaultLang)}`} />
+        <link rel="icon" type="image/svg+xml" href={config.metadata.faviconSrc} />
+        <meta name="theme-color" content="#262626" />
+        <meta name="color-scheme" content="dark light" />
+
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:site_name" content={config.metadata.title} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:locale" content={ogLocale[lang]} />
+        {Object.keys(languages).filter((l) => l !== lang).map((l) => (
+            <meta property="og:locale:alternate" content={ogLocale[l as keyof typeof ogLocale]} />
+        ))}
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:image" content={ogImage} />
+        <meta name="generator" content={Astro.generator} />
     </head>
-    <body class={bodyClass}>
+    <body class="is-dark" data-theme="base">
+        <a class="cm-skip-link" href="#main-content">{t("a11y.skip")}</a>
         <slot />
         <script>
             document
                 .querySelectorAll(".auto-format-datetime")
                 .forEach((element) => {
-                    element.textContent = new Date(
-                        element.textContent.trim()
-                    ).toLocaleString();
+                    const date = new Date((element.textContent ?? "").trim());
+                    if (!isNaN(date.getTime())) {
+                        element.textContent = date.toLocaleString(
+                            document.documentElement.lang,
+                            { dateStyle: "medium", timeStyle: "short" },
+                        );
+                    }
                 });
+        </script>
+        <script is:inline>
+            // Light/dark theme. Follows the system setting until the visitor
+            // picks a theme with the toggle; that choice is remembered.
+            // Elements with data-theme="base" get the chosen theme, those with
+            // data-theme="invert" get the opposite one, so strips alternate.
+            (function () {
+                var KEY = "cm-theme";
+                var media = window.matchMedia("(prefers-color-scheme: light)");
+                function saved() {
+                    try {
+                        var v = localStorage.getItem(KEY);
+                        return v === "light" || v === "dark" ? v : null;
+                    } catch (e) {
+                        return null;
+                    }
+                }
+                function current() {
+                    return saved() || (media.matches ? "light" : "dark");
+                }
+                function apply(theme) {
+                    var other = theme === "dark" ? "light" : "dark";
+                    document.documentElement.setAttribute("data-cm-theme", theme);
+                    document.querySelectorAll("[data-theme]").forEach(function (el) {
+                        var t = el.getAttribute("data-theme") === "invert" ? other : theme;
+                        el.classList.remove("is-dark", "is-light");
+                        el.classList.add("is-" + t);
+                    });
+                    document.querySelectorAll(".cm-theme-toggle").forEach(function (b) {
+                        b.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+                    });
+                }
+                apply(current());
+                document.addEventListener("click", function (e) {
+                    var b = e.target.closest && e.target.closest(".cm-theme-toggle");
+                    if (!b) return;
+                    var next = document.documentElement.getAttribute("data-cm-theme") === "dark" ? "light" : "dark";
+                    try {
+                        localStorage.setItem(KEY, next);
+                    } catch (err) {}
+                    apply(next);
+                });
+                media.addEventListener("change", function () {
+                    if (!saved()) apply(current());
+                });
+            })();
         </script>
     </body>
 </html>

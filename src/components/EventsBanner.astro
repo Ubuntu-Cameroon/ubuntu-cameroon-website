@@ -1,11 +1,10 @@
 ---
-import { WebsiteConfig, community } from "@/config";
+import { WebsiteConfig } from "@/config";
 import { languages } from "@/i18n/ui";
 const lang = Astro.currentLocale;
 const config = WebsiteConfig(lang as keyof typeof languages);
 import { useTranslations } from "@/i18n/utils";
 const t = useTranslations(lang as keyof typeof languages);
-import UbuConLogo from "@/assets/UbuConCameroon.svg";
 
 type DiscourseTopic = {
     id: number;
@@ -32,7 +31,6 @@ async function getUpcomingEvents(feedUrl: string): Promise<DiscourseTopic[]> {
 }
 
 const eventsFeedData = await getUpcomingEvents(config.feeds.eventsJson);
-const ubuconUrl = lang === "fr" ? community.ubucon.urlFr : community.ubucon.url;
 ---
 
 <div class="p-section">
@@ -72,51 +70,12 @@ const ubuconUrl = lang === "fr" ? community.ubucon.urlFr : community.ubucon.url;
                             </div>
                         ))
                     ) : (
-                        <>
-                            <div class="p-equal-height-row__col">
-                                <p class="p-equal-height-row__item">
-                                    {t("home.events.empty")}
-                                </p>
-                                <p class="p-equal-height-row__item u-text--muted">
-                                    {t("home.events.lastEvent")}
-                                </p>
-                            </div>
-                            <div class="p-equal-height-row__col">
-                                <a
-                                    href={ubuconUrl}
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="p-link--soft p-equal-height-row__col"
-                                >
-                                    <img
-                                        class="p-equal-height-row__item"
-                                        src={UbuConLogo.src}
-                                        alt=""
-                                        style="max-width: 6rem;"
-                                    />
-                                    <h3 class="p-equal-height-row__item">
-                                        {t("home.events.lastEventName")}
-                                        <i class="p-icon--external-link" />
-                                    </h3>
-                                    <hr />
-                                    <p class="p-equal-height-row__item">
-                                        {t("home.events.lastEventWhen")}
-                                    </p>
-                                </a>
-                            </div>
-                            <div class="p-equal-height-row__col">
-                                <p class="p-equal-height-row__item">
-                                    <a href={community.ubucon.report} target="_blank" rel="noopener">
-                                        {t("home.events.lastEventReport")} ›
-                                    </a>
-                                </p>
-                                <p class="p-equal-height-row__item">
-                                    <a href={ubuconUrl} target="_blank" rel="noopener">
-                                        {t("home.events.lastEventSite")} ›
-                                    </a>
-                                </p>
-                            </div>
-                        </>
+                        <div class="p-equal-height-row__col">
+                            <p class="p-equal-height-row__item">
+                                {t("home.events.empty")}{" "}
+                                <a href={config.links.forum}>{t("home.feeds.forum")} ›</a>
+                            </p>
+                        </div>
                     )
                 }
             </div>
