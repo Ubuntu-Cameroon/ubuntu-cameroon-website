@@ -1,5 +1,5 @@
 {
-  "name": "ubuntu-kr.org",
+  "name": "ubuntu-cameroon-site",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -16,7 +16,6 @@
     "astro": "^6.1.8",
     "jsdom": "^26.1.0",
     "marked-react": "^3.0.1",
-    "pretendard": "^1.3.9",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "vanilla-framework": "^4.44.0"

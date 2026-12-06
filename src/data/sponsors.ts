@@ -1,43 +1,151 @@
+// Sponsors of UbuCon × PyCon Cameroon 2026, as listed in the joint event report
+// (https://cm.pycon.org/report) and on https://2026.ubuntu-cm.org.
+import canonicalLogo from "@/assets/sponsors/ubuntu.png";
+import awsLogo from "@/assets/sponsors/aws.svg";
+import apifyLogo from "@/assets/sponsors/apify.svg";
+import valkeyLogo from "@/assets/sponsors/valkey.svg";
+import suprapayLogo from "@/assets/sponsors/suprapay.webp";
+import trustConsultingLogo from "@/assets/sponsors/trust-consulting.jpg";
+import blackPythonDevsLogo from "@/assets/sponsors/black-python-devs.webp";
+import chaossLogo from "@/assets/sponsors/chaoss.webp";
+import dsfLogo from "@/assets/sponsors/django-software-foundation.webp";
+import jetbrainsLogo from "@/assets/sponsors/jetbrains.webp";
+import defnaLogo from "@/assets/sponsors/defna.png";
+import pythonAnywhereLogo from "@/assets/sponsors/pythonanywhere.svg";
 
-import doorayLogo from "@/assets/sponsors/dooray.png";
-import openUpLogo from "@/assets/sponsors/openup.png";
-import qtLogo from "@/assets/sponsors/qt.svg";
+export type Sponsor = {
+    name: string;
+    logoUrl: string;
+    url: string;
+    level: { en: string; fr: string };
+    description: { en: string; fr: string };
+};
 
-export const sponsors = [
+const diamond = { en: "Diamond sponsor", fr: "Sponsor Diamant" };
+const dinner = { en: "Speaker dinner sponsor", fr: "Sponsor du dîner des intervenants" };
+const bronze = { en: "Bronze sponsor", fr: "Sponsor Bronze" };
+const communityLevel = { en: "Community sponsor", fr: "Sponsor communautaire" };
+const hosting = { en: "Hosting sponsor", fr: "Sponsor hébergement" };
+
+export const sponsors: Sponsor[] = [
     {
-        name: "NHN Dooray!",
-        logoUrl: doorayLogo.src,
-        url: "https://dooray.com/main/",
-        description: "NHN Dooray! 는 메일, 메신저, 프로젝트, 화상회의, 전자결재, 근무관리, 프로젝트 등 다양한 업무 협업 도구를 제공하는 올인원 협업툴 입니다. \
-        이미 다수의 대한민국 대표 기업, 공공기관에서 Dooray! 를 선택 및 도입하여 업무에 활용하고 있습니다. \
-        NHN Dooray! 에서는 우분투한국커뮤니티에 Business Plan 요금제를 무상으로 제공하고 있습니다."
+        name: "Canonical",
+        logoUrl: canonicalLogo.src,
+        url: "https://canonical.com",
+        level: diamond,
+        description: {
+            en: "Canonical is the publisher of Ubuntu and provides open source software, security updates and support for enterprises and developers.",
+            fr: "Canonical est l’éditeur d’Ubuntu et fournit des logiciels libres, des mises à jour de sécurité et du support aux entreprises et aux développeurs.",
+        },
     },
     {
-        name: "OpenUP (NIPA)",
-        logoUrl: openUpLogo.src,
-        url: "https://www.oss.kr/",
-        description: 
-        `OpenUP, 오픈소스 소프트웨어 통합 지원 센터는 정보통신산업진흥원(NIPA) 소속의 오픈소스 지원 및 진흥을 담당하는 조직 입니다.  오픈소스 소프트웨어를 개발, 공유, 활용하기를 원하는 개발자, 기업, 정부 등을 체계정으로 지원하고, 수요(기업, 공공기관) 및 공급(개발자, 기업)의 선순환 구조를 이루어, 오픈소스 소프트웨어 활성화의 허브 역할을 수행하는 기관입니다.
-        
-## 후원 세부사항
-
-- 커뮤니티 행사 개최나 스터디/프로젝트 모임 진행을 위한 장소 대관, 화상 회의 플랫폼 등을 커뮤니티 지원 프로그램을 통해 제공하고 있습니다.
-- 지난 UbuCon Korea 2023에 정부기관 후원사로 참여하였습니다.
-- 지난 UbuCon Asia 2022에 정부기관 후원사로 참여하였습니다.
-- 지난 UbuCon Asia 2021에 Bronze 후원사로 참여하였습니다.
-   `
+        name: "AWS",
+        logoUrl: awsLogo.src,
+        url: "https://aws.amazon.com",
+        level: dinner,
+        description: {
+            en: "Amazon Web Services is Amazon's cloud platform, and it hosted the speaker dinner of UbuCon × PyCon Cameroon 2026.",
+            fr: "Amazon Web Services est la plateforme cloud d’Amazon ; elle a offert le dîner des intervenants d’UbuCon × PyCon Cameroon 2026.",
+        },
     },
     {
-        name: "Qt Group",
-        logoUrl: qtLogo.src,
-        url: "https://www.qt.io",
-        description: `Qt Group은 핀란드에 본사를 둔 글로벌 소프트웨어 기업으로, UI 디자인부터 소프트웨어 개발, 임베디드 시스템 최적화, 품질 관리에 이르기까지 제품 개발 전 과정을 지원하는 솔루션을 제공합니다. 특히 Qt 개발 프레임워크(Qt Framework)는 Linux/Ubuntu를 포함한 다양한 운영체제와 플랫폼에서 동작하는 애플리케이션 개발을 지원하며, 전 세계 150만 명 이상의 개발자들이 차량용 인포테인먼트 시스템(IVI), 산업 자동화, 의료 기기, 가전제품 등 70여 개 산업군에서 핵심 소프트웨어를 개발하는 데 활용하고 있습니다.
-
-자세한 내용은 [www.qt.io](https://www.qt.io)에서 확인할 수 있습니다.
-
-## 후원 세부사항
-
-- 2026년 현재 우분투한국커뮤니티 인프라 운영 비용을 제공하고 있습니다.
-    `
-    }
-]
+        name: "Apify",
+        logoUrl: apifyLogo.src,
+        url: "https://apify.com",
+        level: bronze,
+        description: {
+            en: "Apify is a web scraping and automation platform, with the open source Crawlee framework and a Python SDK.",
+            fr: "Apify est une plateforme d’extraction de données web et d’automatisation, avec le framework libre Crawlee et un SDK Python.",
+        },
+    },
+    {
+        name: "Valkey",
+        logoUrl: valkeyLogo.src,
+        url: "https://valkey.io",
+        level: bronze,
+        description: {
+            en: "Valkey is an open source, high-performance key-value datastore hosted by the Linux Foundation.",
+            fr: "Valkey est une base de données clé-valeur libre et performante, hébergée par la Linux Foundation.",
+        },
+    },
+    {
+        name: "SupraPay",
+        logoUrl: suprapayLogo.src,
+        url: "https://www.suprapay.io",
+        level: bronze,
+        description: {
+            en: "SupraPay is a fintech that helps African freelancers, creators and small businesses receive international payments.",
+            fr: "SupraPay est une fintech qui aide les freelances, créateurs et petites entreprises africains à recevoir des paiements internationaux.",
+        },
+    },
+    {
+        name: "Trust Consulting",
+        logoUrl: trustConsultingLogo.src,
+        url: "https://www.linkedin.com/company/trust-consulting-sarl",
+        level: bronze,
+        description: {
+            en: "Trust Consulting is an IT consulting and digital services firm based in Yaoundé, Cameroon.",
+            fr: "Trust Consulting est un cabinet de conseil informatique et de services numériques basé à Yaoundé, au Cameroun.",
+        },
+    },
+    {
+        name: "Black Python Devs",
+        logoUrl: blackPythonDevsLogo.src,
+        url: "https://blackpythondevs.com",
+        level: communityLevel,
+        description: {
+            en: "Black Python Devs is a global community that supports Black developers and developers of color in the Python ecosystem.",
+            fr: "Black Python Devs est une communauté mondiale qui soutient les développeurs noirs et racisés dans l’écosystème Python.",
+        },
+    },
+    {
+        name: "CHAOSS",
+        logoUrl: chaossLogo.src,
+        url: "https://chaoss.community",
+        level: communityLevel,
+        description: {
+            en: "CHAOSS is a Linux Foundation project that creates metrics and software to evaluate the health of open source communities.",
+            fr: "CHAOSS est un projet de la Linux Foundation qui crée des indicateurs et des logiciels pour évaluer la santé des communautés open source.",
+        },
+    },
+    {
+        name: "Django Software Foundation",
+        logoUrl: dsfLogo.src,
+        url: "https://www.djangoproject.com/foundation/",
+        level: communityLevel,
+        description: {
+            en: "The Django Software Foundation supports the development of the Django web framework and its community.",
+            fr: "La Django Software Foundation soutient le développement du framework web Django et de sa communauté.",
+        },
+    },
+    {
+        name: "JetBrains",
+        logoUrl: jetbrainsLogo.src,
+        url: "https://www.jetbrains.com",
+        level: communityLevel,
+        description: {
+            en: "JetBrains makes software development tools, including the PyCharm IDE for Python.",
+            fr: "JetBrains conçoit des outils de développement, dont l’IDE PyCharm pour Python.",
+        },
+    },
+    {
+        name: "DEFNA",
+        logoUrl: defnaLogo.src,
+        url: "https://www.defna.org",
+        level: communityLevel,
+        description: {
+            en: "The Django Events Foundation North America runs DjangoCon US and funds Django events through its grants program.",
+            fr: "La Django Events Foundation North America organise DjangoCon US et finance des événements Django grâce à son programme de subventions.",
+        },
+    },
+    {
+        name: "PythonAnywhere",
+        logoUrl: pythonAnywhereLogo.src,
+        url: "https://www.pythonanywhere.com",
+        level: hosting,
+        description: {
+            en: "PythonAnywhere is an online environment for developing and hosting Python applications in the browser.",
+            fr: "PythonAnywhere est un environnement en ligne pour développer et héberger des applications Python depuis le navigateur.",
+        },
+    },
+];

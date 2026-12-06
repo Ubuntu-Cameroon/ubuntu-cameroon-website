@@ -1,0 +1,68 @@
+---
+import KeynotePhoto from "@/assets/photos/ubucon-keynote.jpg";
+import WorkshopPhoto from "@/assets/photos/ubucon-workshop.jpg";
+import FriendsPhoto from "@/assets/photos/ubucon-friends.jpg";
+
+const photos = {
+    keynote: KeynotePhoto,
+    workshop: WorkshopPhoto,
+    friends: FriendsPhoto,
+};
+
+interface Props {
+    title: string;
+    cards: {
+        photo: keyof typeof photos;
+        title: string;
+        text: string;
+        link?: string;
+        linkLabel?: string;
+    }[];
+}
+
+const { title, cards } = Astro.props;
+---
+
+<div class="row">
+    <hr class="p-rule" />
+    <div class="col-3 col-medium-6">
+        <h2 class="p-heading--1">{title}</h2>
+    </div>
+    <div class="col-9 col-medium-6">
+        <div class="p-equal-height-row">
+            {cards.map((card) => (
+                <div class="p-equal-height-row__col u-sv2">
+                    <div class="p-equal-height-row__item">
+                        <div
+                            class="p-image-container u-hide--small"
+                            style="overflow: hidden;"
+                        >
+                            <img
+                                src={photos[card.photo].src}
+                                sizes="(min-width: 566px) 566px, 100vw"
+                                alt=""
+                                width="566"
+                                height="380"
+                                loading="lazy"
+                                class="p-image-container__image u-zoom-on-hover"
+                            />
+                        </div>
+                        <hr class="p-rule--highlight u-hide--medium" />
+                    </div>
+                    <h3 class="p-heading--5 p-equal-height-row__item">
+                        {card.title}
+                    </h3>
+                    <p class="p-equal-height-row__item">
+                        {card.text}
+                        {card.link && (
+                            <>
+                                <br />
+                                <a href={card.link}>{card.linkLabel} ›</a>
+                            </>
+                        )}
+                    </p>
+                </div>
+            ))}
+        </div>
+    </div>
+</div>

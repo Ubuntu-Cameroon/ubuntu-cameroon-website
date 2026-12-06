@@ -1,16 +1,16 @@
-import localeKo from './ko';
 import localeEn from './en';
+import localeFr from './fr';
 
 export const languages = {
   en: localeEn.localeName,
-  ko: localeKo.localeName
+  fr: localeFr.localeName
 };
 
-export const defaultLang = 'ko';
+export const defaultLang = 'en';
 
 export const ui = {
   en: localeEn.locale,
-  ko: localeKo.locale
+  fr: localeFr.locale
 } as const;
 
 export const showDefaultLang = false;

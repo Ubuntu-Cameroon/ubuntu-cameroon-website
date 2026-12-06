@@ -7,10 +7,11 @@ import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://ubuntu-cm.org',
   integrations: [react(), mdx()],
   i18n: {
-    locales: ["ko", "en"],
-    defaultLocale: "ko",
+    locales: ["en", "fr"],
+    defaultLocale: "en",
     routing: {
       prefixDefaultLocale: false
     }

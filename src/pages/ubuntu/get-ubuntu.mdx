@@ -1,7 +1,7 @@
 ---
-layout: /src/layouts/MarkdownLayout.astro   
-title: "우분투 내려받기"
-description: "최신 버전의 우분투를 내려받아 다양한 환경에 설치하여 사용할 수 있습니다."
+layout: /src/layouts/MarkdownLayout.astro
+title: "Get Ubuntu"
+description: "Download the latest Ubuntu and install it across various environments."
 ---
 
 import HeroPhotoOnLeft from "@/components/HeroPhotoOnLeft.astro";
@@ -17,12 +17,13 @@ import UbuntuContainerImage from "@/assets/showcases/container.webp";
   <div class="p-section--shallow">
     <div class="grid-row">
       <div class="grid-col-4 grid-col-medium-4 grid-col-small-4">
-        <h2>버전 선택하기</h2>
+        <h2>Choose a Release</h2>
       </div>
       <div class="grid-col-4 grid-col-medium-4 grid-col-small-4">
         <p>
-          장기 지원(LTS, Long Term Support) 릴리즈와 중간 릴리즈(Interim Releases)중 사용 상황에 따라 적합한 릴리즈를 선택하세요.
-          우분투 출시 및 지원 주기는 [Ubuntu release cycle (영어)](https://ubuntu.com/about/release-cycle) 에서 확인하실 수 있습니다.
+          Choose between Long Term Support (LTS) releases and interim releases based on your needs.
+          You can find the Ubuntu release and support schedule at
+          <a href="https://ubuntu.com/about/release-cycle">Ubuntu release cycle</a>.
         </p>
       </div>
     </div>
@@ -33,171 +34,161 @@ import UbuntuContainerImage from "@/assets/showcases/container.webp";
       <div class="p-pricing-block__section">
         <div class="p-section--shallow">
           <h3 class="p-heading--4">
-            장기 지원 릴리즈
+            Long-term support (LTS)
             <br/>
-            <span class="u-text--muted">우분투 26.04 LTS</span>
+            <span class="u-text--muted">Ubuntu 26.04 LTS</span>
           </h3>
         </div>
       </div>
       <div class="p-pricing-block__section">
-        <p>기본 5년, 최대 12년 업데이트가 제공되며, 안정적으로 운영되어야 하는 환경에 적합합니다.</p>
+        <p>Includes 5 years of updates by default (up to 12 years with paid support) and is ideal for stable, production environments.</p>
       </div>
       <div class="p-pricing-block__section">
-        <p class="u-text--muted">주요 특징</p>
+        <p class="u-text--muted">Highlights</p>
         <hr class="p-rule--muted u-no-margin--bottom"/>
         <ul class="p-list--divided">
-          <li class="p-list__item is-ticked">5년(무료), 최대 12년 까지(유료) 업데이트 제공</li>
-          <li class="p-list__item is-ticked">2년 간격 짝수년도 4월 출시</li>
-          <li class="p-list__item is-ticked">리눅스 커널 7.0</li>
-          <li class="p-list__item is-ticked">안정성에 초점을 맞춘 릴리즈</li>
+          <li class="p-list__item is-ticked">5 years of updates (free), up to 12 years (paid)</li>
+          <li class="p-list__item is-ticked">Released every two years in April of even-numbered years</li>
+          <li class="p-list__item is-ticked">Linux kernel 7.0</li>
+          <li class="p-list__item is-ticked">Focused on stability</li>
         </ul>
       </div>
-      <div class="p-pricing-block__section"><a href="https://documentation.ubuntu.com/release-notes/26.04/">릴리즈 노트 확인</a></div>
+      <div class="p-pricing-block__section"><a href="https://documentation.ubuntu.com/release-notes/26.04/">View release notes</a></div>
     </div>
 
     <div class="p-pricing-block__tier">
       <div class="p-pricing-block__section">
         <div class="p-section--shallow">
           <h3 class="p-heading--4">
-            중간 릴리즈
+            Interim release
             <br/>
-            <span class="u-text--muted">우분투 25.10</span>
+            <span class="u-text--muted">Ubuntu 26.10</span>
           </h3>
         </div>
       </div>
       
       <div class="p-pricing-block__section">
-        <p>9개월간 업데이트가 제공되며, 새로운 기능을 미리 확인해 보실 수 있습니다.</p>
+        <p>Provides 9 months of updates and lets you preview new features earlier.</p>
       </div>
       <div class="p-pricing-block__section">
-        <p class="u-text--muted">주요 특징</p>
+        <p class="u-text--muted">Highlights</p>
         <hr class="p-rule--muted u-no-margin--bottom"/>
         <ul class="p-list--divided">
-          <li class="p-list__item is-ticked">9개월간 업데이트 제공</li>
-          <li class="p-list__item is-ticked">6개월 마다 출시</li>
-          <li class="p-list__item is-ticked">리눅스 커널 6.17</li>
-          <li class="p-list__item is-ticked">새로운 기능 제공에 초점을 둔 릴리즈</li>
+          <li class="p-list__item is-ticked">9 months of updates</li>
+          <li class="p-list__item is-ticked">Released every 6 months</li>
+          <li class="p-list__item is-ticked">Focused on delivering new features</li>
         </ul>
       </div>
-      <div class="p-pricing-block__section"><a href="https://documentation.ubuntu.com/release-notes/25.10/">릴리즈 노트 확인</a></div>
+      <div class="p-pricing-block__section"><a href="https://documentation.ubuntu.com/release-notes/26.10/">View release notes</a></div>
     </div>
     </div>
 </div>
 
 <HeroPhotoOnRight
-  title="우분투 데스크톱"
-  mainButtonLabel={"내려받기"} mainButtonHref={"https://ubuntu.com/download/desktop"}
-  subButtonLabel={"내려받기 (kr.archive.ubuntu.com)"} subButtonHref={"https://kr.archive.ubuntu.com/ubuntu-cd/HEADER.html"}
+  title="Ubuntu Desktop"
+  mainButtonLabel={"Download"} mainButtonHref={"https://ubuntu.com/download/desktop"}
+  subButtonLabel={"Install tutorial"} subButtonHref={"https://ubuntu.com/tutorials/install-ubuntu-desktop"}
   imageSrc={UbuntuDesktopImage.src}>
-우분투 데스크톱은 전세계 수백만대의 PC와 노트북에서 사용되고 있으며, GNOME 기반의 사용하기 쉬운 오픈소스 기반 리눅스 데스크톱 환경을 제공합니다. 
-Firefox, Chrome, Discord, Steam, OBS Studio 등 많은 사람들이 사용하는 애플리케이션 또한 이용 가능합니다. 
+Ubuntu Desktop powers millions of PCs and laptops worldwide and provides an easy-to-use, GNOME-based, open-source Linux desktop environment.
+Applications such as Firefox, Chrome, Discord, Steam, and OBS Studio are readily available.
 
-**요구 사양**
- - 최소 2GHz 듀얼 코어 프로세서와 6GB 시스템 메모리
- - 25GB 이상의 저장 장치 여유공간
- - 인터넷 연결은 있으면 좋습니다.
- - 설치 매체로 사용할 장치: DVD 드라이브, USB 디스크 등
+**System requirements**
+ - Minimum 2 GHz dual-core processor and 6 GB of system memory
+ - At least 25 GB of free storage space
+ - Internet access is recommended
+ - Installation media: DVD drive, USB disk, etc.
 </HeroPhotoOnRight>
 
 <HeroPhotoOnLeft
-  title="우분투 서버"
-  mainButtonLabel={"내려받기"} mainButtonHref={"https://ubuntu.com/download/server"}
-  subButtonLabel={"내려받기 (ARM 서버용)"} subButtonHref={"https://ubuntu.com/download/server/arm"}
+  title="Ubuntu Server"
+  mainButtonLabel={"Download"} mainButtonHref={"https://ubuntu.com/download/server"}
+  subButtonLabel={"Download (ARM servers)"} subButtonHref={"https://ubuntu.com/download/server/arm"}
   imageSrc={UbuntuServerImage.src}>
-우분투 서버는 데이터 센터, 퍼블릭 또는 프라이빗 클라우드에 경제적이고 기술적인 확장성을 제공합니다. 
-OpenStack 클라우드, Kubernetes 클러스터 또는 5만 노드 규모의 렌더 팜 등 어떤 환경을 구축하든 우분투 서버는 최고의 가치 확장 성능을 제공합니다.
+Ubuntu Server delivers economic and technical scalability across data centers and public or private clouds.
+Whether you're building an OpenStack cloud, a Kubernetes cluster, or a 50,000-node render farm, Ubuntu Server provides outstanding value and scalability.
 
-**요구 사양**
- - 최소 1GHz 프로세서와 1.5GB 시스템 메모리
- - 4GB 이상의 저장 장치 여유공간
- - 설치 매체로 사용할 장치: DVD 드라이브, USB 디스크 등
+**System requirements**
+ - Minimum 1 GHz processor and 1.5 GB of system memory
+ - At least 4 GB of free storage space
+ - Installation media: DVD drive, USB disk, etc.
 </HeroPhotoOnLeft>
 
 <HeroPhotoOnRight
-  title="WSL(Linux용 Windows 하위시스템)"
-  mainButtonLabel={"내려받기"} mainButtonHref={"https://ubuntu.com/desktop/wsl"}
-  subButtonLabel={"내려받기 (kr.archive.ubuntu.com)"} subButtonHref={"https://kr.archive.ubuntu.com/ubuntu-cd/HEADER.html"}
+  title="WSL (Windows Subsystem for Linux)"
+  mainButtonLabel={"Download"} mainButtonHref={"https://ubuntu.com/desktop/wsl"}
+  subButtonLabel={"Install tutorial"} subButtonHref={"https://documentation.ubuntu.com/wsl/"}
   imageSrc={UbuntuWslImage.src}>
-WSL(Linux용 Windows 하위시스템)를 사용하여 Windows에서 완전한 Ubuntu 터미널 환경의 기능을 활용하세요.
+Use WSL to bring the full Ubuntu terminal experience to Windows.
 
-Windows에서 벗어나지 않고도 웹 애플리케이션 개발을 간소화하고, 최첨단 AI/ML 툴을 활용하고, 크로스 플랫폼 애플리케이션을 개발하고, IT 인프라를 관리하세요.
+Simplify web app development without leaving Windows, leverage cutting-edge AI/ML tools, build cross-platform applications, and manage IT infrastructure.
 </HeroPhotoOnRight>
 
 <HeroPhotoOnLeft
-  title="클라우드"
-  mainButtonLabel={"퍼블릭 클라우드에서 이용하기"} mainButtonHref={"https://ubuntu.com/download/cloud"}
-  subButtonLabel={"클라우드용 이미지 내려받기"} subButtonHref={"https://cloud-images.ubuntu.com/"}
+  title="Cloud"
+  mainButtonLabel={"Use on public cloud"} mainButtonHref={"https://ubuntu.com/download/cloud"}
+  subButtonLabel={"Download cloud images"} subButtonHref={"https://cloud-images.ubuntu.com/"}
   imageSrc={UbuntuCloudImage.src}>
-AWS(Amazon Web Services), Microsoft Azure, Google Cloud, IBM Cloud, Oracle Cloud 등 
-다양한 퍼블릭 클라우드에서, 각 클라우드 환경에 최적화된 우분투 서버 이미지를 만나보실 수 있습니다.
+On AWS (Amazon Web Services), Microsoft Azure, Google Cloud, IBM Cloud, Oracle Cloud, and more,
+you can find Ubuntu Server images optimized for each cloud environment.
 
-또한 Openstack, LXD 컨테이너/VM등 프라이빗 클라우드 환경에서 이용 가능한 우분투 이미지도 이용하실 수 있습니다. 
+Ubuntu images are also available for private cloud environments such as OpenStack and LXD containers/VMs.
 </HeroPhotoOnLeft>
 
 <HeroPhotoOnRight
-  title="임베디드 및 Ubuntu Core"
-  mainButtonLabel={"Ubuntu Core 내려받기"} mainButtonHref={"https://ubuntu.com/download/core"}
+  title="Embedded and Ubuntu Core"
+  mainButtonLabel={"Download Ubuntu Core"} mainButtonHref={"https://ubuntu.com/download/core"}
   imageSrc={UbuntuCoreImage.src}>
-Raspberry Pi, Intel IoT Platform, RISC-V 디바이스 등 다양한 임베디드 혹은 SBC(Single Board Computer) 디바이스에서 데스크톱 혹은 서버 버전 우분투를 이용하실 수 있습니다.
-임베디드 환경에 특화된 버전인 Ubuntu Core 또한 다양한 임베디드 혹은 SBC 디바이스에서 이용하실 수 있습니다.
+Use Ubuntu Desktop or Server on a range of embedded or SBC (Single Board Computer) devices such as Raspberry Pi, Intel IoT Platform, and RISC-V devices.
+Ubuntu Core, a version tailored for embedded environments, is also available for various embedded or SBC devices.
 
-- [Raspberry Pi용 우분투](https://ubuntu.com/download/raspberry-pi)
-- [Intel IoT 플랫폼용 우분투](https://ubuntu.com/download/iot/intel-iot)
-- [RISC-V 디바이스용 우분투](https://ubuntu.com/download/risc-v)
+- [Ubuntu for Raspberry Pi](https://ubuntu.com/download/raspberry-pi)
+- [Ubuntu for Intel IoT Platform](https://ubuntu.com/download/iot/intel-iot)
+- [Ubuntu for RISC-V devices](https://ubuntu.com/download/risc-v)
 </HeroPhotoOnRight>
 
 <HeroPhotoOnLeft
-  title="OCI 컨테이너"
-  mainButtonLabel={"베이스 이미지 이용하기"} mainButtonHref={"https://hub.docker.com/_/ubuntu"}
-  subButtonLabel={"우분투 앱 컨테이너 이미지"} subButtonHref={"https://hub.docker.com/u/ubuntu"}
+  title="OCI Containers"
+  mainButtonLabel={"Use base image"} mainButtonHref={"https://hub.docker.com/_/ubuntu"}
+  subButtonLabel={"Ubuntu app container images"} subButtonHref={"https://hub.docker.com/u/ubuntu"}
   imageSrc={UbuntuContainerImage.src}>
-컨테이너 기반으로 애플리케이션을 배포 하신다면, 익숙한 개발 환경을 그대로 옮길 수 있는 우분투 OCI 컨테이너 이미지로 컨테이너 이미지를 빌드하여 배포 해 보세요.
-우분투 기반으로 빌드된 PostgreSQL, Kafka, NGINX 등 애플리케이션 컨테이너 이미지도 바로 이용하실 수 있습니다.
+If you deploy applications in containers, build and ship your images with Ubuntu OCI container images to keep a familiar development environment.
+You can also use application images built on Ubuntu, including PostgreSQL, Kafka, and NGINX.
 </HeroPhotoOnLeft>
 
 
-## 국내 미러 서버에서 내려받기
-국내 미러 서버에서 데스크탑 또는 서버용 CD/DVD 이미지를 빠르게 내려받을 수 있습니다.
+## Download from a mirror
+Ubuntu images are also available from official mirrors around the world. Pick one close to Cameroon for faster downloads.
 
-- [KAIST](http://ftp.kaist.ac.kr/ubuntu-cd/HEADER.html)
-- [카카오 (Kakao Corp.)](https://mirror.kakao.com/ubuntu-releases/)
-- [LANET](https://ftp.lanet.kr/ubuntu-releases/)
-- [Yuki Network Mirror](https://mirror.yuki.net.uk/ubuntu-releases/)
-- [다음 커뮤니케이션](https://mirror.kakao.com/ubuntu-releases/)
+- [CD image mirror list](https://launchpad.net/ubuntu/+cdmirrors)
+- [Package mirror list](https://launchpad.net/ubuntu/+archivemirrors)
 
-### Launchapd 에서 모든 미러 서버 목록 확인하기
-- [패키지 미러 서버 목록](https://launchpad.net/ubuntu/+archivemirrors)
-- [CD 이미지 미러 서버 목록](https://launchpad.net/ubuntu/+cdmirrors)
+# Get Help
+If you need help while using Ubuntu, you can get support from our forum and chat, as well as various online communities.
 
-# 도움 받기
-사용 중 도움이 필요하시면, 포럼과 채팅 등 다양한 온라인 커뮤니티에서 도움을 받으실 수 있습니다.
+- [Ubuntu Cameroon on Ubuntu Discourse](https://discourse.ubuntu.com/c/community/circles/ubuntu-cm/424)
+- [Chat with the community](/chat/)
+- [Ask Ubuntu](https://askubuntu.com/)
+- [Launchpad Answers](https://answers.launchpad.net/ubuntu)
 
-- [포럼](https://discourse.ubuntu-kr.org/)
-- [메일링 리스트](https://lists.ubuntu.com/archives/ubuntu-ko/)
-- [채팅 (Slack, IRC)](../chat)
-- [Ask Ubuntu (영어)](https://askubuntu.com/)
-- [Ubuntu Forums (영어)](https://ubuntuforums.org/)
-- [Launchpad Answers (영어)](https://answers.launchpad.net/ubuntu)
+# Commercial Support
 
-# 상용 기술 지원
-
-> **참고사항**
-> 우분투 한국 커뮤니티는 Canonical Ltd.와는 독립적으로 운영되는 사용자 및 개발자 커뮤니티이며 비영리 형태로 운영되고 있습니다. 우분투에 상용 기술 지원을 제공하지 않으며, 관련 문의 답변도 불가능 합니다. 필요하신 경우, 아래 정보를 참고하셔서 Canonical Ltd. 또는 국내/해외 Canonical Partner로부터 상용 기술 지원을 제공 받으시기 바랍니다.
+> **Note**
+> The Ubuntu Cameroon Community is an independent, non-profit user and developer community and is not affiliated with Canonical Ltd. We do not provide commercial support for Ubuntu or respond to related requests. If you need commercial support, please refer to the information below to obtain it from Canonical Ltd. or a Canonical partner.
 
 ## Ubuntu Pro
-우분투를 개발한 Canonical Ltd. 로 부터 Ubuntu Pro 상용 기술 지원을 받으실 수 있습니다.  
-무료 요금제, Infra-only 요금제, 완전(Full) 지원 요금제가 있으며, 데스크탑, 서버, VM, 응용 프로그램(MySQL, MongoDB, NGINX, Kafka 등) 에 대한 기술 지원이 제공됩니다.
+You can obtain commercial support from Canonical Ltd., the developer of Ubuntu, through Ubuntu Pro.
+Free, Infra-only, and Full support plans are available, with support for desktops, servers, VMs, and applications (MySQL, MongoDB, NGINX, Kafka, etc.).
 
-[Ubuntu Pro (영어)](https://ubuntu.com/pro)
+[Ubuntu Pro](https://ubuntu.com/pro)
 
-## 퍼블릭 클라우드용 Ubuntu Pro
-AWS, Google Cloud, Microsoft Azure 사용시, Canonical Ltd. 에서 제공하는 Ubuntu Pro 유료 프리미엄 이미지로 VM 워크로드를 생성할 수 있으며, 별도 추가 계약 없이 상용 기술 지원을 받을 수 있습니다. 
+## Ubuntu Pro for Public Cloud
+On AWS, Google Cloud, and Microsoft Azure, you can launch VM workloads using Canonical's paid Ubuntu Pro premium images and receive commercial support without additional contracts.
 
-- [Ubuntu Pro for AWS (영어)](https://ubuntu.com/aws/pro)
-- [Ubuntu Pro for Azure (영어)](https://ubuntu.com/azure/pro)
-- [Ubuntu Pro for Google Cloud (영어)](https://ubuntu.com/gcp/pro)
+- [Ubuntu Pro for AWS](https://ubuntu.com/aws/pro)
+- [Ubuntu Pro for Azure](https://ubuntu.com/azure/pro)
+- [Ubuntu Pro for Google Cloud](https://ubuntu.com/gcp/pro)
 
 ## Canonical Partner
-Canonical Ltd.의 파트너사에서도 상용 기술 지원을 제공합니다.
+Commercial support is also available from Canonical partners.
 
-[Find a Canonical partner (영어)](https://canonical.com/partners/find-a-partner)
+[Find a Canonical partner](https://canonical.com/partners/find-a-partner)

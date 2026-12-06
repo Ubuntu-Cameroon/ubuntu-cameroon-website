@@ -1,32 +1,48 @@
-import UkcLogo from "@/assets/UbuntuKrCircle.svg";
-import Uck24Photo from "@/assets/uck24_group_photo.jpg";
-import Uck25People from "@/assets/uck25_people.jpg";
+import CommunityLogo from "@/assets/UbuntuCmSymbolWhite.svg";
+import HeroPhoto from "@/assets/photos/closing-group.jpg";
+import EventsHeroPhoto from "@/assets/photos/hall.jpg";
 import type { ui } from "@/i18n/ui";
 import { useTranslations, useTranslatedPath } from "@/i18n/utils";
 import { languages, defaultLang, showDefaultLang } from "@/i18n/ui";
 
+// Ubuntu Cameroon community channels. Only list channels that really exist:
+// the "Follow us" list on the home page and the footer are built from these.
+export const community = {
+  email: "contact@ubuntu-cm.org",
+  forum: "https://discourse.ubuntu.com/c/community/circles/ubuntu-cm/424",
+  whatsapp: "https://chat.whatsapp.com/CUhD5QepU3WCj5RjbxbhiM",
+  linkedin: "https://www.linkedin.com/company/ubuntu-cameroon/",
+  github: "https://github.com/Ubuntu-Cameroon",
+  logoWorks: "https://github.com/Ubuntu-Cameroon/logo-works",
+  ubucon: {
+    name: "UbuCon × PyCon Cameroon 2026",
+    url: "https://2026.ubuntu-cm.org",
+    urlFr: "https://2026.ubuntu-cm.org/fr/",
+    report:
+      "https://discourse.ubuntu.com/t/event-report-ubucon-cameroon-x-pycon-cameroon-2026/89699",
+    jointReport: "https://cm.pycon.org/report",
+  },
+  pyconCameroon: "https://cm.pycon.org",
+} as const;
+
 export const WebsiteConfig = (lang: keyof typeof ui = defaultLang) => {
   const t = useTranslations(lang);
   const translatePath = useTranslatedPath(lang);
-  const siteUrl = "https://ubuntu-kr.org";
-  const socialMedia = {
-    facebook: "ubuntukorea",
-    x: "UbuntuKrOrg",
-    linkedin: "ubuntu-kr",
-    instagram: "ubuntukrorg",
-    youtube: "UbuntuKorea",
-    mastodon: "https://mastodon.social/@UbuntuKrOrg",
-    bluesky: "https://bsky.app/profile/ubuntu-kr.org",
-    launchpad: "ubuntu-ko",
-  } as const;
-  const defaultOgImage = `${siteUrl}${Uck24Photo.src}`;
+  const siteUrl = "https://ubuntu-cm.org";
+  const socialMedia = [
+    { label: "Ubuntu Discourse", href: community.forum },
+    { label: "WhatsApp", href: community.whatsapp },
+    { label: "LinkedIn", href: community.linkedin },
+    { label: "GitHub", href: community.github },
+  ];
+  const defaultOgImage = `${siteUrl}${HeroPhoto.src}`;
 
   return {
     metadata: {
       title: t("website.title"),
       shortDescription: "",
       description: t("website.description"),
-      faviconSrc: UkcLogo.src,
+      faviconSrc: "/favicon.svg",
       openGraph: {
         title: t("website.title"),
         siteName: t("website.title"),
@@ -37,7 +53,7 @@ export const WebsiteConfig = (lang: keyof typeof ui = defaultLang) => {
       },
       twitter: {
         card: "summary_large_image",
-        site: `@${socialMedia.x}`,
+        site: "",
         title: t("website.title"),
         description: t("website.description"),
         image: defaultOgImage,
@@ -45,24 +61,22 @@ export const WebsiteConfig = (lang: keyof typeof ui = defaultLang) => {
     },
     socialMedia,
     mainPage: {
-      heroImageSrc: Uck24Photo.src,
+      heroImageSrc: HeroPhoto.src,
     },
     eventsPage: {
-      heroImageSrc: Uck25People.src,
+      heroImageSrc: EventsHeroPhoto.src,
     },
     feeds: {
-      blogFeedUrl: "https://blog.ubuntu-kr.org/index.xml",
-      eventsFeedUrl:
-        "https://discourse.ubuntu-kr.org/c/scheds-and-events/events/43.json",
-      noticeBoard: "https://discourse.ubuntu-kr.org/c/notice/9.rss",
-      freeBoard: "https://discourse.ubuntu-kr.org/c/freeboard/10.rss",
+      forumRss: `${community.forum}.rss`,
+      eventsJson: `${community.forum}.json`,
     },
     links: {
-      forum: "https://discourse.ubuntu-kr.org",
-      mailinglist: "https://lists.ubuntu.com/mailman/listinfo/ubuntu-ko",
+      forum: community.forum,
+      chat: community.whatsapp,
     },
     navigation: {
-      logoSrc: UkcLogo.src,
+      logoSrc: CommunityLogo.src,
+      homeHref: translatePath(`/`),
 
       menu: () => [
         {
@@ -87,12 +101,7 @@ export const WebsiteConfig = (lang: keyof typeof ui = defaultLang) => {
         },
         {
           label: t("nav.contribute"),
-          href: translatePath(`/contribute`),
-          items: [],
-        },
-        {
-          label: t("nav.reg_dis"),
-          href: translatePath(`/regulations_disclosures`),
+          href: translatePath(`/contribute/`),
           items: [],
         },
       ],
@@ -116,7 +125,7 @@ export const WebsiteConfig = (lang: keyof typeof ui = defaultLang) => {
 
         return [
           {
-            label: "🌐",
+            label: `${t("nav.language")}: ${languages[lang]}`,
             items: langPickerItems,
           },
         ];
@@ -128,12 +137,9 @@ export const WebsiteConfig = (lang: keyof typeof ui = defaultLang) => {
       links: [
         {
           label: t("footer.contactEmail"),
-          href: "mailto:contact@ubuntu-kr.org",
+          href: `mailto:${community.email}`,
         },
-        {
-          label: t("footer.sourceCode"),
-          href: "https://github.com/ubuntu-kr/ubuntu-kr.github.io",
-        },
+        ...socialMedia,
       ],
     }),
   };

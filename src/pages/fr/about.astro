@@ -1,0 +1,114 @@
+---
+import { WebsiteConfig, community } from "@/config";
+const config = WebsiteConfig("fr");
+
+import PageLayout from "@/layouts/PageLayout.astro";
+import HeroPhotoOnLeft from "@/components/HeroPhotoOnLeft.astro";
+import HeroPhotoOnRight from "@/components/HeroPhotoOnRight.astro";
+import UbuntuCameroonLogo from "@/assets/UbuntuCameroon.svg";
+import FriendsPhoto from "@/assets/photos/ubucon-friends.jpg";
+import HallPhoto from "@/assets/photos/hall.jpg";
+import GroupPhoto from "@/assets/photos/ubucon-group.jpg";
+import WorkshopPhoto from "@/assets/photos/ubucon-workshop.jpg";
+---
+
+<PageLayout
+    title="À propos de la communauté"
+    description="Qui nous sommes, ce que nous avons fait et comment rejoindre la Communauté Ubuntu Cameroun."
+    bodyClass="is-dark"
+>
+    <section class="p-section--hero p-strip is-dark">
+        <div class="row--50-50-on-large">
+            <div class="col">
+                <h1 class="u-no-margin--bottom">À propos de la communauté</h1>
+            </div>
+            <div class="col">
+                <div class="p-section--shallow">
+                    <p>
+                        Découvrez la Communauté Ubuntu Cameroun, un espace pour
+                        toutes celles et ceux qui, au Cameroun, aiment Ubuntu et
+                        le logiciel libre, en français et en anglais.
+                    </p>
+                </div>
+            </div>
+            <div class="p-image-container--cinematic is-cover">
+                <img
+                    class="p-image-container__image"
+                    src={config.mainPage.heroImageSrc}
+                    alt="Photo de groupe de clôture d’UbuCon × PyCon Cameroon 2026"
+                />
+            </div>
+        </div>
+    </section>
+    <section class="p-section--hero p-strip is-dark">
+        <HeroPhotoOnRight
+            title="Communauté Ubuntu Cameroun"
+            imageSrc={UbuntuCameroonLogo.src}
+        >
+            La Communauté Ubuntu Cameroun rassemble utilisateurs et
+            contributeurs d’Ubuntu ainsi que passionnés du logiciel libre au
+            Cameroun. Nous nous retrouvons pour apprendre, partager nos
+            connaissances et aider davantage de personnes à utiliser Ubuntu et
+            le logiciel libre, et à y contribuer.<br /><br />
+            Notre catégorie sur Ubuntu Discourse a ouvert en septembre 2025 et,
+            en septembre 2026, nous avons organisé UbuCon × PyCon Cameroon 2026
+            à Yaoundé avec la première PyCon Cameroon.
+        </HeroPhotoOnRight>
+        <HeroPhotoOnLeft
+            title="Communauté locale Ubuntu"
+            imageSrc={FriendsPhoto.src}
+            mainButtonLabel={"Suivre la demande de transfert (anglais)"}
+            mainButtonHref={"https://discourse.ubuntu.com/t/cm-loco-loco-handover-request/86043"}
+            subButtonLabel={"Communautés locales Ubuntu (anglais)"}
+            subButtonHref={"https://ubuntu.com/community/local-communities"}
+        >
+            Ubuntu Cameroon est une communauté locale Ubuntu (LoCo). En août
+            2026, l’équipe actuelle a demandé au LoCo Council de lui transférer
+            les ressources de la LoCo Ubuntu Cameroun, comme l’équipe
+            Launchpad, la catégorie Discourse, le domaine ubuntu-cm.org et la
+            liste de diffusion.
+        </HeroPhotoOnLeft>
+        <HeroPhotoOnRight
+            title="Forum et discussion"
+            imageSrc={GroupPhoto.src}
+            mainButtonLabel={"Forum"}
+            mainButtonHref={community.forum}
+            subButtonLabel={"Discussion"}
+            subButtonHref={"/fr/chat/"}
+        >
+            Posez vos questions sur Ubuntu, lisez les actualités et les
+            comptes rendus d’événements, et suivez les discussions dans la
+            catégorie Ubuntu Cameroon sur Ubuntu Discourse.<br /><br />
+            Pour échanger rapidement, rejoignez notre communauté WhatsApp.
+            Français et anglais bienvenus.
+        </HeroPhotoOnRight>
+        <HeroPhotoOnLeft
+            title="Événements en personne"
+            imageSrc={HallPhoto.src}
+            mainButtonLabel={"En savoir plus"}
+            mainButtonHref={"/fr/events/"}
+            subButtonLabel={"UbuCon × PyCon Cameroon 2026"}
+            subButtonHref={community.ubucon.urlFr}
+        >
+            En septembre 2026, nous avons organisé UbuCon × PyCon Cameroon 2026
+            au Girafe Hôtel de Yaoundé, avec la première PyCon Cameroon et une
+            journée entière consacrée à Ubuntu et au logiciel libre. Nous
+            organisons aussi des rencontres, des install parties et des
+            ateliers.
+        </HeroPhotoOnLeft>
+        <HeroPhotoOnRight
+            title="Collaborer avec d’autres communautés"
+            imageSrc={WorkshopPhoto.src}
+            mainButtonLabel={"PyCon Cameroon"}
+            mainButtonHref={community.pyconCameroon}
+            subButtonLabel={"Groupe de discussion Brésil-Cameroun (anglais)"}
+            subButtonHref={"https://discourse.ubuntu.com/t/the-brazilian-cameroonian-discussion-group/88150"}
+        >
+            Nous collaborons avec d’autres communautés libres au Cameroun,
+            comme la communauté Python avec laquelle nous avons organisé
+            UbuCon × PyCon Cameroon 2026, et avec des communautés Ubuntu à
+            l’étranger. Après UbuCon, le groupe de discussion Brésil-Cameroun a
+            été lancé sur Discourse pour poursuivre les échanges.
+        </HeroPhotoOnRight>
+    </section>
+</PageLayout>

@@ -8,18 +8,16 @@ import UbuntuServer from "@/assets/showcases/server.webp";
 
 import { WebsiteConfig } from "@/config";
 import { languages } from "@/i18n/ui";
-import { useTranslations } from "@/i18n/utils";
+import { useTranslations, useTranslatedPath } from "@/i18n/utils";
 const { lang } = Astro.props;
 const config = WebsiteConfig(lang as keyof typeof languages);
 const t = useTranslations(lang as keyof typeof languages);
+const translatePath = useTranslatedPath(lang as keyof typeof languages);
 
 import PageLayout from "@/layouts/PageLayout.astro";
 import RssFeedBanner from "@/components/RssFeedBanner.astro";
 import EventsBanner from "@/components/EventsBanner.astro";
 import Sponsors from "@/components/Sponsors.astro";
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <PageLayout
@@ -45,7 +43,7 @@ import Sponsors from "@/components/Sponsors.astro";
                 <img
                     class="p-image-container__image"
                     src={config.mainPage.heroImageSrc}
-                    alt=""
+                    alt={t("website.title")}
                 />
             </div>
         </div>
@@ -60,14 +58,14 @@ import Sponsors from "@/components/Sponsors.astro";
                         {t("home.ubuntu.description")}
                     </p>
                     <p>{t("home.ubuntu.ctaPrompt")}</p>
-                    <a href="./ubuntu/get-ubuntu"
+                    <a href={translatePath("/ubuntu/get-ubuntu/")}
                         ><button>{t("home.ubuntu.cta")}</button></a
                     >
                 </div>
                 <div class="grid-col-4 grid-col-medium-4">
                     <div class="grid-row">
                         <div class="grid-col-2 grid-col-medium-2">
-                            <a href="#" aria-label="Kubeflow">
+                            <a href="https://ubuntu.com/desktop" aria-label="Ubuntu Desktop">
                                 <div
                                     class="p-image-container--16-9 is-highlighted"
                                 >
@@ -84,7 +82,7 @@ import Sponsors from "@/components/Sponsors.astro";
                             </a>
                         </div>
                         <div class="grid-col-2 grid-col-medium-2">
-                            <a href="#" aria-label="MLflow">
+                            <a href="https://ubuntu.com/server" aria-label="Ubuntu Server">
                                 <div
                                     class="p-image-container--16-9 is-highlighted"
                                 >
@@ -101,7 +99,7 @@ import Sponsors from "@/components/Sponsors.astro";
                             </a>
                         </div>
                         <div class="grid-col-2 grid-col-medium-2">
-                            <a href="#" aria-label="Apache Spark">
+                            <a href="https://ubuntu.com/desktop/wsl" aria-label="Ubuntu on WSL">
                                 <div
                                     class="p-image-container--16-9 is-highlighted"
                                 >
@@ -118,7 +116,7 @@ import Sponsors from "@/components/Sponsors.astro";
                             </a>
                         </div>
                         <div class="grid-col-2 grid-col-medium-2">
-                            <a href="#" aria-label="OpenSearch">
+                            <a href="https://ubuntu.com/cloud" aria-label="Ubuntu in the cloud">
                                 <div
                                     class="p-image-container--16-9 is-highlighted"
                                 >
@@ -135,7 +133,7 @@ import Sponsors from "@/components/Sponsors.astro";
                             </a>
                         </div>
                         <div class="grid-col-2 grid-col-medium-2">
-                            <a href="#" aria-label="컨테이너">
+                            <a href="https://ubuntu.com/containers" aria-label="Ubuntu containers">
                                 <div
                                     class="p-image-container--16-9 is-highlighted"
                                 >
@@ -154,7 +152,7 @@ import Sponsors from "@/components/Sponsors.astro";
                         <div class="grid-col-2 grid-col-medium-2">
                             <a
                                 href="https://ubuntu.com/core"
-                                aria-label="임베디드 (Ubuntu Core)"
+                                aria-label="Ubuntu Core for embedded devices"
                             >
                                 <div
                                     class="p-image-container--16-9 is-highlighted"
@@ -192,7 +190,7 @@ import Sponsors from "@/components/Sponsors.astro";
                     <div class="grid-col-4 grid-col-start-large-5">
                         <p>
                             {t("home.community.about")}{" "}
-                            <a href="about">{t("home.community.aboutLink")}</a>
+                            <a href={translatePath("/about/")}>{t("home.community.aboutLink")}</a>
                         </p>
                     </div>
                 </div>
@@ -213,14 +211,9 @@ import Sponsors from "@/components/Sponsors.astro";
                                 </a>
                             </li>
                             <li class="p-inline-list__item">
-                                <a href="chat">
+                                <a href={translatePath("/chat/")}>
                                     {t("home.community.online.chat")}
                                 </a>
-                            </li>
-                            <li class="p-inline-list__item">
-                                <a href={config.links.mailinglist}
-                                    >{t("home.community.online.mailinglist")}</a
-                                >
                             </li>
                         </ul>
                     </div>
@@ -240,7 +233,7 @@ import Sponsors from "@/components/Sponsors.astro";
                     <div class="grid-col-4">
                         <ul class="p-inline-list--middot">
                             <li class="p-inline-list__item">
-                                <a href="events"
+                                <a href={translatePath("/events/")}
                                     >{t("home.community.offline.events")}</a
                                 >
                             </li>
@@ -264,7 +257,7 @@ import Sponsors from "@/components/Sponsors.astro";
 
                     <div class="grid-col-4">
                         <p>
-                            <a href="ubuntu/docs"
+                            <a href={translatePath("/ubuntu/docs/")}
                                 >{t("home.community.resources.docs")}</a
                             >
                         </p>
@@ -285,12 +278,12 @@ import Sponsors from "@/components/Sponsors.astro";
                     <div class="grid-col-4">
                         <ul class="p-inline-list--middot">
                             <li class="p-inline-list__item">
-                                <a href="contribute">
+                                <a href={translatePath("/contribute/")}>
                                     {t("home.community.contribute.dev")}
                                 </a>
                             </li>
                             <li class="p-inline-list__item">
-                                <a href="contribute">
+                                <a href={translatePath("/contribute/")}>
                                     {t("home.community.contribute.financial")}
                                 </a>
                             </li>
@@ -310,52 +303,11 @@ import Sponsors from "@/components/Sponsors.astro";
 
                         <div class="grid-col-4">
                             <ul class="p-inline-list--middot">
-                                <li class="p-inline-list__item">
-                                    <a
-                                        href={`https://launchpad.net/~${config.socialMedia.launchpad}`}
-                                        >Launchpad</a
-                                    >
-                                </li>
-                                <li class="p-inline-list__item">
-                                    <a
-                                        href={`https://fb.com/${config.socialMedia.facebook}`}
-                                        >Facebook</a
-                                    >
-                                </li>
-                                <li class="p-inline-list__item">
-                                    <a
-                                        href={`https://instagram.com/${config.socialMedia.instagram}`}
-                                        >Instagram</a
-                                    >
-                                </li>
-                                <li class="p-inline-list__item">
-                                    <a
-                                        href={`https://www.linkedin.com/company/${config.socialMedia.linkedin}`}
-                                        >LinkedIn</a
-                                    >
-                                </li>
-                                <li class="p-inline-list__item">
-                                    <a
-                                        href={`https://x.com/${config.socialMedia.x}`}
-                                        >X</a
-                                    >
-                                </li>
-                                <li class="p-inline-list__item">
-                                    <a href={`${config.socialMedia.mastodon}`}
-                                        >Mastodon</a
-                                    >
-                                </li>
-                                <li class="p-inline-list__item">
-                                    <a href={`${config.socialMedia.bluesky}`}
-                                        >BlueSky</a
-                                    >
-                                </li>
-                                <li class="p-inline-list__item">
-                                    <a
-                                        href={`https://www.youtube.com/user/${config.socialMedia.youtube}`}
-                                        >YouTube</a
-                                    >
-                                </li>
+                                {config.socialMedia.map((item) => (
+                                    <li class="p-inline-list__item">
+                                        <a href={item.href} target="_blank" rel="noopener">{item.label}</a>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                     </div>

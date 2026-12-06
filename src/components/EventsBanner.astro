@@ -1,20 +1,38 @@
 ---
-import { WebsiteConfig } from "@/config";
+import { WebsiteConfig, community } from "@/config";
 import { languages } from "@/i18n/ui";
 const lang = Astro.currentLocale;
 const config = WebsiteConfig(lang as keyof typeof languages);
 import { useTranslations } from "@/i18n/utils";
 const t = useTranslations(lang as keyof typeof languages);
+import UbuConLogo from "@/assets/UbuConCameroon.svg";
 
-async function getDiscourseData(feedUrl: string) {
-    const response = await (await fetch(feedUrl)).json();
-    const eventsData = response["topic_list"]["topics"] as any[];
-    return eventsData.filter(
-        (i) => new Date(i["event_starts_at"]) >= new Date(),
-    );
+type DiscourseTopic = {
+    id: number;
+    slug: string;
+    title: string;
+    event_starts_at?: string;
+};
+
+// Upcoming events are Discourse topics in the Ubuntu Cameroon category that
+// carry an event date in the future. Never fail the build if Discourse is down.
+async function getUpcomingEvents(feedUrl: string): Promise<DiscourseTopic[]> {
+    try {
+        const response = await fetch(feedUrl, { signal: AbortSignal.timeout(10000) });
+        if (!response.ok) return [];
+        const data = await response.json();
+        const topics = (data?.topic_list?.topics ?? []) as DiscourseTopic[];
+        return topics
+            .filter((i) => i.event_starts_at && new Date(i.event_starts_at) >= new Date())
+            .sort((a, b) => Date.parse(a.event_starts_at!) - Date.parse(b.event_starts_at!));
+    } catch (e) {
+        console.warn(`Could not load events from ${feedUrl}: ${e}`);
+        return [];
+    }
 }
 
-const eventsFeedData = await getDiscourseData(config.feeds.eventsFeedUrl);
+const eventsFeedData = await getUpcomingEvents(config.feeds.eventsJson);
+const ubuconUrl = lang === "fr" ? community.ubucon.urlFr : community.ubucon.url;
 ---
 
 <div class="p-section">
@@ -23,10 +41,7 @@ const eventsFeedData = await getDiscourseData(config.feeds.eventsFeedUrl);
         <div class="row--50-50-on-large">
             <div class="col">
                 <h2>
-                    <a
-                        href="https://discourse.ubuntu-kr.org/c/scheds-and-events/events/43/"
-                        >{`${t("home.events.title")} ›`}</a
-                    >
+                    <a href={config.links.forum}>{`${t("home.events.title")} ›`}</a>
                 </h2>
             </div>
         </div>
@@ -40,15 +55,15 @@ const eventsFeedData = await getDiscourseData(config.feeds.eventsFeedUrl);
                         eventsFeedData.slice(0, 4).map((item) => (
                             <div class="p-equal-height-row__col">
                                 <a
-                                    href={`https://discourse.ubuntu-kr.org/t/${item.slug}/${item.id}`}
+                                    href={`https://discourse.ubuntu.com/t/${item.slug}/${item.id}`}
                                     target="_blank"
+                                    rel="noopener"
                                     class="p-link--soft p-equal-height-row__col"
                                 >
                                     <h3 class="p-equal-height-row__item">
                                         {item.title}
                                         <i class="p-icon--external-link" />
                                     </h3>
-
                                     <hr />
                                     <p class="p-equal-height-row__item auto-format-datetime">
                                         {item.event_starts_at}
@@ -57,11 +72,51 @@ const eventsFeedData = await getDiscourseData(config.feeds.eventsFeedUrl);
                             </div>
                         ))
                     ) : (
-                        <div class="p-equal-height-row__col">
-                            <p class="p-equal-height-row__item">
-                                {t("home.events.empty")}
-                            </p>
-                        </div>
+                        <>
+                            <div class="p-equal-height-row__col">
+                                <p class="p-equal-height-row__item">
+                                    {t("home.events.empty")}
+                                </p>
+                                <p class="p-equal-height-row__item u-text--muted">
+                                    {t("home.events.lastEvent")}
+                                </p>
+                            </div>
+                            <div class="p-equal-height-row__col">
+                                <a
+                                    href={ubuconUrl}
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="p-link--soft p-equal-height-row__col"
+                                >
+                                    <img
+                                        class="p-equal-height-row__item"
+                                        src={UbuConLogo.src}
+                                        alt=""
+                                        style="max-width: 6rem;"
+                                    />
+                                    <h3 class="p-equal-height-row__item">
+                                        {t("home.events.lastEventName")}
+                                        <i class="p-icon--external-link" />
+                                    </h3>
+                                    <hr />
+                                    <p class="p-equal-height-row__item">
+                                        {t("home.events.lastEventWhen")}
+                                    </p>
+                                </a>
+                            </div>
+                            <div class="p-equal-height-row__col">
+                                <p class="p-equal-height-row__item">
+                                    <a href={community.ubucon.report} target="_blank" rel="noopener">
+                                        {t("home.events.lastEventReport")} ›
+                                    </a>
+                                </p>
+                                <p class="p-equal-height-row__item">
+                                    <a href={ubuconUrl} target="_blank" rel="noopener">
+                                        {t("home.events.lastEventSite")} ›
+                                    </a>
+                                </p>
+                            </div>
+                        </>
                     )
                 }
             </div>

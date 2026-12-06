@@ -1,0 +1,31 @@
+---
+layout: /src/layouts/MarkdownLayout.astro
+title: "Discussion"
+description: "Échangez avec la communauté, posez vos questions et obtenez de l’aide, en français ou en anglais."
+---
+import Rule75by25 from "@/components/Rule75by25.astro"
+import { community } from "@/config"
+
+<section class="p-section">
+<Rule75by25 title="WhatsApp">
+    Notre communauté WhatsApp est le moyen le plus rapide d’échanger avec les autres membres, de poser vos questions et d’être informé des événements. Français et anglais bienvenus.
+
+    <a class="p-button--positive" href={community.whatsapp} target="_blank" rel="noopener">Rejoindre la communauté WhatsApp</a>
+</Rule75by25>
+<Rule75by25 title="Ubuntu Discourse">
+    Actualités, comptes rendus d’événements et discussions de fond se trouvent dans la catégorie Ubuntu Cameroon sur Ubuntu Discourse. Vous pouvez aussi y poser vos questions sur Ubuntu et suivre la catégorie pour être averti des nouveaux messages.
+
+    <a class="p-button" href={community.forum} target="_blank" rel="noopener">Ouvrir la catégorie Ubuntu Cameroon</a>
+</Rule75by25>
+<Rule75by25 title="LinkedIn">
+    Suivez Ubuntu Cameroon sur LinkedIn pour les annonces.
+
+    <a class="p-button" href={community.linkedin} target="_blank" rel="noopener">Suivre sur LinkedIn</a>
+</Rule75by25>
+<Rule75by25 title="E-mail">
+    Pour joindre directement les organisateurs, écrivez à [contact@ubuntu-cm.org](mailto:contact@ubuntu-cm.org).
+</Rule75by25>
+<Rule75by25 title="Règles">
+    Merci de rester bienveillant et respectueux. Tous nos espaces suivent le [Code de conduite d’Ubuntu](https://ubuntu.com/community/ethos/code-of-conduct) (anglais).
+</Rule75by25>
+</section>

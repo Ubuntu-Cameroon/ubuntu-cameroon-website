@@ -1,0 +1,192 @@
+---
+layout: /src/layouts/MarkdownLayout.astro
+title: "Obtenir Ubuntu"
+description: "Téléchargez la dernière version d’Ubuntu et installez-la dans différents environnements."
+---
+
+import HeroPhotoOnLeft from "@/components/HeroPhotoOnLeft.astro";
+import HeroPhotoOnRight from "@/components/HeroPhotoOnRight.astro";
+import UbuntuDesktopImage from "@/assets/showcases/desktop.png";
+import UbuntuServerImage from "@/assets/showcases/server.webp";
+import UbuntuWslImage from "@/assets/showcases/wsl.webp";
+import UbuntuCloudImage from "@/assets/showcases/cloud.png";
+import UbuntuCoreImage from "@/assets/showcases/embedded.webp";
+import UbuntuContainerImage from "@/assets/showcases/container.webp";
+
+<div class="p-section">
+  <div class="p-section--shallow">
+    <div class="grid-row">
+      <div class="grid-col-4 grid-col-medium-4 grid-col-small-4">
+        <h2>Choisir une version</h2>
+      </div>
+      <div class="grid-col-4 grid-col-medium-4 grid-col-small-4">
+        <p>
+          Choisissez entre les versions à support étendu (LTS) et les versions intermédiaires selon vos besoins.
+          Le calendrier des versions et de leur support est disponible sur la page
+          <a href="https://ubuntu.com/about/release-cycle">cycle de publication d’Ubuntu</a> (anglais).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-pricing-block--50-50">
+    <div class="p-pricing-block__tier">
+      <div class="p-pricing-block__section">
+        <div class="p-section--shallow">
+          <h3 class="p-heading--4">
+            Support étendu (LTS)
+            <br/>
+            <span class="u-text--muted">Ubuntu 26.04 LTS</span>
+          </h3>
+        </div>
+      </div>
+      <div class="p-pricing-block__section">
+        <p>Inclut 5 ans de mises à jour (jusqu’à 12 ans avec un support payant), idéal pour les environnements stables et de production.</p>
+      </div>
+      <div class="p-pricing-block__section">
+        <p class="u-text--muted">Points forts</p>
+        <hr class="p-rule--muted u-no-margin--bottom"/>
+        <ul class="p-list--divided">
+          <li class="p-list__item is-ticked">5 ans de mises à jour gratuites, jusqu’à 12 ans (payant)</li>
+          <li class="p-list__item is-ticked">Publiée tous les deux ans, en avril des années paires</li>
+          <li class="p-list__item is-ticked">Noyau Linux 7.0</li>
+          <li class="p-list__item is-ticked">Priorité à la stabilité</li>
+        </ul>
+      </div>
+      <div class="p-pricing-block__section"><a href="https://documentation.ubuntu.com/release-notes/26.04/">Notes de version (anglais)</a></div>
+    </div>
+
+    <div class="p-pricing-block__tier">
+      <div class="p-pricing-block__section">
+        <div class="p-section--shallow">
+          <h3 class="p-heading--4">
+            Version intermédiaire
+            <br/>
+            <span class="u-text--muted">Ubuntu 26.10</span>
+          </h3>
+        </div>
+      </div>
+      <div class="p-pricing-block__section">
+        <p>Offre 9 mois de mises à jour et permet de découvrir plus tôt les nouvelles fonctionnalités.</p>
+      </div>
+      <div class="p-pricing-block__section">
+        <p class="u-text--muted">Points forts</p>
+        <hr class="p-rule--muted u-no-margin--bottom"/>
+        <ul class="p-list--divided">
+          <li class="p-list__item is-ticked">9 mois de mises à jour</li>
+          <li class="p-list__item is-ticked">Publiée tous les 6 mois</li>
+          <li class="p-list__item is-ticked">Priorité aux nouvelles fonctionnalités</li>
+        </ul>
+      </div>
+      <div class="p-pricing-block__section"><a href="https://documentation.ubuntu.com/release-notes/26.10/">Notes de version (anglais)</a></div>
+    </div>
+    </div>
+</div>
+
+<HeroPhotoOnRight
+  title="Ubuntu Desktop"
+  mainButtonLabel={"Télécharger"} mainButtonHref={"https://ubuntu.com/download/desktop"}
+  subButtonLabel={"Tutoriel d’installation (anglais)"} subButtonHref={"https://ubuntu.com/tutorials/install-ubuntu-desktop"}
+  imageSrc={UbuntuDesktopImage.src}>
+Ubuntu Desktop équipe des millions d’ordinateurs dans le monde et offre un environnement de bureau Linux libre, basé sur GNOME et facile à utiliser.
+Des applications comme Firefox, Chrome, Discord, Steam et OBS Studio sont disponibles facilement.
+
+**Configuration requise**
+ - Processeur double cœur de 2 GHz et 6 Go de mémoire au minimum
+ - Au moins 25 Go d’espace de stockage libre
+ - Accès à Internet recommandé
+ - Support d’installation : lecteur DVD, clé USB, etc.
+</HeroPhotoOnRight>
+
+<HeroPhotoOnLeft
+  title="Ubuntu Server"
+  mainButtonLabel={"Télécharger"} mainButtonHref={"https://ubuntu.com/download/server"}
+  subButtonLabel={"Télécharger (serveurs ARM)"} subButtonHref={"https://ubuntu.com/download/server/arm"}
+  imageSrc={UbuntuServerImage.src}>
+Ubuntu Server offre une évolutivité économique et technique dans les centres de données et les clouds publics ou privés.
+Que vous construisiez un cloud OpenStack, un cluster Kubernetes ou une ferme de rendu de 50 000 nœuds, Ubuntu Server vous accompagne.
+
+**Configuration requise**
+ - Processeur de 1 GHz et 1,5 Go de mémoire au minimum
+ - Au moins 4 Go d’espace de stockage libre
+ - Support d’installation : lecteur DVD, clé USB, etc.
+</HeroPhotoOnLeft>
+
+<HeroPhotoOnRight
+  title="WSL (Windows Subsystem for Linux)"
+  mainButtonLabel={"Télécharger"} mainButtonHref={"https://ubuntu.com/desktop/wsl"}
+  subButtonLabel={"Documentation (anglais)"} subButtonHref={"https://documentation.ubuntu.com/wsl/"}
+  imageSrc={UbuntuWslImage.src}>
+Avec WSL, profitez de l’expérience complète du terminal Ubuntu sous Windows.
+
+Développez des applications web sans quitter Windows, utilisez les derniers outils d’IA et d’apprentissage automatique, créez des applications multiplateformes et gérez votre infrastructure.
+</HeroPhotoOnRight>
+
+<HeroPhotoOnLeft
+  title="Cloud"
+  mainButtonLabel={"Utiliser sur un cloud public"} mainButtonHref={"https://ubuntu.com/download/cloud"}
+  subButtonLabel={"Télécharger les images cloud"} subButtonHref={"https://cloud-images.ubuntu.com/"}
+  imageSrc={UbuntuCloudImage.src}>
+Sur AWS, Microsoft Azure, Google Cloud, IBM Cloud, Oracle Cloud et d’autres, vous trouverez des images Ubuntu Server optimisées pour chaque cloud.
+
+Des images Ubuntu sont aussi disponibles pour les clouds privés comme OpenStack et les conteneurs et machines virtuelles LXD.
+</HeroPhotoOnLeft>
+
+<HeroPhotoOnRight
+  title="Embarqué et Ubuntu Core"
+  mainButtonLabel={"Télécharger Ubuntu Core"} mainButtonHref={"https://ubuntu.com/download/core"}
+  imageSrc={UbuntuCoreImage.src}>
+Utilisez Ubuntu Desktop ou Server sur de nombreux appareils embarqués ou ordinateurs monocartes, comme le Raspberry Pi, la plateforme IoT d’Intel et les appareils RISC-V.
+Ubuntu Core, une version conçue pour l’embarqué, est aussi disponible pour de nombreux appareils.
+
+- [Ubuntu pour Raspberry Pi](https://ubuntu.com/download/raspberry-pi)
+- [Ubuntu pour la plateforme IoT d’Intel](https://ubuntu.com/download/iot/intel-iot)
+- [Ubuntu pour les appareils RISC-V](https://ubuntu.com/download/risc-v)
+</HeroPhotoOnRight>
+
+<HeroPhotoOnLeft
+  title="Conteneurs OCI"
+  mainButtonLabel={"Utiliser l’image de base"} mainButtonHref={"https://hub.docker.com/_/ubuntu"}
+  subButtonLabel={"Images d’applications Ubuntu"} subButtonHref={"https://hub.docker.com/u/ubuntu"}
+  imageSrc={UbuntuContainerImage.src}>
+Si vous déployez vos applications dans des conteneurs, construisez vos images à partir des images OCI d’Ubuntu pour garder un environnement familier.
+Vous pouvez aussi utiliser des images d’applications basées sur Ubuntu, dont PostgreSQL, Kafka et NGINX.
+</HeroPhotoOnLeft>
+
+
+## Télécharger depuis un miroir
+Les images d’Ubuntu sont aussi disponibles sur des miroirs officiels dans le monde entier. Choisissez-en un proche du Cameroun pour télécharger plus vite.
+
+- [Liste des miroirs d’images CD](https://launchpad.net/ubuntu/+cdmirrors)
+- [Liste des miroirs de paquets](https://launchpad.net/ubuntu/+archivemirrors)
+
+# Obtenir de l’aide
+Si vous avez besoin d’aide pour utiliser Ubuntu, la communauté peut vous aider sur le forum et dans nos espaces de discussion, tout comme d’autres communautés en ligne.
+
+- [Ubuntu Cameroon sur Ubuntu Discourse](https://discourse.ubuntu.com/c/community/circles/ubuntu-cm/424)
+- [Discuter avec la communauté](/fr/chat/)
+- [Ask Ubuntu](https://askubuntu.com/) (anglais)
+- [Launchpad Answers](https://answers.launchpad.net/ubuntu) (anglais)
+
+# Support commercial
+
+> **Remarque**
+> La Communauté Ubuntu Cameroun est une communauté indépendante et à but non lucratif d’utilisateurs et de développeurs. Elle n’est pas affiliée à Canonical Ltd. et ne fournit pas de support commercial pour Ubuntu. Si vous avez besoin d’un support commercial, adressez-vous à Canonical Ltd. ou à un partenaire de Canonical comme indiqué ci-dessous.
+
+## Ubuntu Pro
+Canonical Ltd., l’éditeur d’Ubuntu, propose un support commercial avec Ubuntu Pro.
+Des offres gratuite, Infra-only et Full support existent, pour les postes de travail, les serveurs, les machines virtuelles et des applications (MySQL, MongoDB, NGINX, Kafka, etc.).
+
+[Ubuntu Pro](https://ubuntu.com/pro)
+
+## Ubuntu Pro sur les clouds publics
+Sur AWS, Google Cloud et Microsoft Azure, vous pouvez lancer des machines virtuelles avec les images payantes Ubuntu Pro de Canonical et bénéficier d’un support commercial sans contrat supplémentaire.
+
+- [Ubuntu Pro pour AWS](https://ubuntu.com/aws/pro)
+- [Ubuntu Pro pour Azure](https://ubuntu.com/azure/pro)
+- [Ubuntu Pro pour Google Cloud](https://ubuntu.com/gcp/pro)
+
+## Partenaires de Canonical
+Un support commercial est aussi proposé par les partenaires de Canonical.
+
+[Trouver un partenaire de Canonical](https://canonical.com/partners/find-a-partner)

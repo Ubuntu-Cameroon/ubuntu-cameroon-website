@@ -1,5 +1,5 @@
 export default {
-  localeName: "English (EN)",
+  localeName: "English",
   locale: {
     "nav.home": "Home",
     "nav.ubuntu": "Ubuntu",
@@ -7,21 +7,27 @@ export default {
     "nav.getUbuntu": "Get Ubuntu",
     "nav.chat": "Chat",
     "nav.events": "Events",
-    "nav.docs": "Docs",
+    "nav.docs": "Docs & help",
     "nav.about": "About",
     "nav.contribute": "Contribute",
-    "nav.reg_dis": "Regulations & Disclosures",
+    "nav.language": "Language",
     "home.feeds.title": "Latest from our community",
     "home.feeds.forum": "Forum",
-    "home.feeds.notice": "Notice",
-    "home.feeds.blog": "Blog",
+    "home.feeds.empty":
+      "No recent posts could be loaded. Visit the Ubuntu Cameroon category on Ubuntu Discourse.",
     "home.events.title": "Upcoming community events",
-    "home.events.empty": "There are no planned events currently",
-    "banner.sponsors": "Sponsors & Partners",
-    "banner.blog": "Recent Updates",
+    "home.events.empty": "There are no planned events right now.",
+    "home.events.lastEvent": "Our last event",
+    "home.events.lastEventName": "UbuCon × PyCon Cameroon 2026",
+    "home.events.lastEventWhen": "September 17–19, 2026 · Girafe Hôtel, Yaoundé",
+    "home.events.lastEventReport": "Read the event report",
+    "home.events.lastEventSite": "Event website",
+    "banner.sponsors": "UbuCon × PyCon Cameroon 2026 sponsors",
+    "banner.sponsorsDescription":
+      "These organisations supported UbuCon × PyCon Cameroon 2026. Thank you! Want to support the community? Email contact@ubuntu-cm.org.",
     "home.ubuntu.title": "Try Ubuntu",
     "home.ubuntu.description":
-      "Ubuntu began with a mission to bring Free Software to everyone. Built together by Canonical and the global Ubuntu community, Ubuntu is a Linux-based open source OS and project. Starting from an easy-to-use desktop, today you can find Ubuntu across servers, cloud, WSL, embedded devices, and containers—the world's most widely used Linux distribution.",
+      "Ubuntu began with a mission to bring free software to everyone. Built together by Canonical and the global Ubuntu community, Ubuntu is a Linux-based, open source operating system. From an easy-to-use desktop to servers, the cloud, WSL, embedded devices and containers, it is the world's most widely used Linux distribution.",
     "home.ubuntu.ctaPrompt":
       "Start using Ubuntu today on the platform you prefer.",
     "home.ubuntu.cta": "Download Ubuntu",
@@ -32,35 +38,30 @@ export default {
     "home.ubuntu.container": "Container ›",
     "home.ubuntu.embedded": "Embedded (Ubuntu Core) ›",
     "home.community.title": "Get involved with the community",
-    "home.community.about": "Learn more about the Ubuntu Korea Community.",
+    "home.community.about": "Learn more about the Ubuntu Cameroon Community.",
     "home.community.aboutLink": "About the community ›",
     "home.community.online.title": "Join online",
-    "home.community.online.forum": "Forum (Discourse)",
-    "home.community.online.chat": "Chat (Matrix, Discord)",
-    "home.community.online.mailinglist": "Mailing list",
-    "home.community.offline.title": "Join offline",
+    "home.community.online.forum": "Forum (Ubuntu Discourse)",
+    "home.community.online.chat": "Chat (WhatsApp)",
+    "home.community.offline.title": "Join in person",
     "home.community.offline.events":
-      "Attend events like seminars, conferences, and workshops",
+      "Attend events like UbuCon Cameroon, meetups and workshops",
     "home.community.offline.meetups":
-      "Join projects, study groups, or mentoring meetups",
+      "Join install parties, study groups and projects",
     "home.community.resources.title": "Browse resources",
     "home.community.resources.docs":
-      "Find Ubuntu/community reference materials",
+      "Find Ubuntu documentation and places to get help",
     "home.community.contribute.title": "Contribute",
     "home.community.contribute.dev":
-      "Contribute with development, translation, QA, or documentation",
-    "home.community.contribute.financial": "Support financially",
-    "home.community.follow.title": "Follow us on social media",
-    "website.title": "Ubuntu Korea Community",
+      "Contribute with development, translation, testing or documentation",
+    "home.community.contribute.financial": "Sponsor the community",
+    "home.community.follow.title": "Follow us",
+    "website.title": "Ubuntu Cameroon Community",
     "website.description":
-      "We are a community in Korea for everyone who loves Ubuntu and Open source. \
-    And also a local community verified by the Ubuntu LoCo Council.\
-    By organizing local events and gatherings, as well as activities to encourage open source contribution and \
-    collaborating with various domestic and international open source communities, \
-    We spread Ubuntu and open source and also connect people with these in common.",
+      "Ubuntu Cameroon Community is a local community (LoCo) for everyone in Cameroon who uses Ubuntu, builds with it, or wants to contribute to the Ubuntu project. We welcome newcomers in English and French, organise events such as UbuCon Cameroon, meetups and workshops, and work with other open source communities in Cameroon and beyond.",
     "footer.copyright":
-      "© 2021 Ubuntu Korea Community (Ubuntu Korean LoCo Team). Except where otherwise noted, Website source code licensed under MIT, Contents licensed under CC BY-SA 4.0. Ubuntu and Canonical are registered trademarks of Canonical Ltd.",
-    "footer.contactEmail": "Contact us with Email",
-    "footer.sourceCode": "See source code",
+      "© 2026 Ubuntu Cameroon Community. Source code licensed under MIT, content under CC BY-SA 4.0. Based on the Ubuntu Korea Community website. Ubuntu and Canonical are registered trademarks of Canonical Ltd.",
+    "footer.contactEmail": "Contact us by email",
+    "footer.sourceCode": "Ubuntu Cameroon on GitHub",
   },
 };

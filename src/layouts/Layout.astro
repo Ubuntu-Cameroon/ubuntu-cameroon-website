@@ -2,11 +2,6 @@
 import "@/styles/global.scss";
 import { WebsiteConfig } from "@/config";
 import { languages } from "@/i18n/ui";
-export function getStaticPaths() {
-    return Object.keys(languages).map((lang) => ({
-        params: { lang },
-    }));
-}
 
 interface Props {
     title?: string;
@@ -30,7 +25,7 @@ interface Props {
 }
 
 const { title, description, openGraph, twitter, bodyClass } = Astro.props as Props;
-const lang = Astro.params.lang;
+const lang = Astro.currentLocale ?? "en";
 const config = WebsiteConfig(lang as keyof typeof languages);
 const metaTitle = title
     ? `${title} | ${config.metadata.title}`
@@ -55,7 +50,7 @@ const tw = {
     <head>
         <meta charset="UTF-8" />
         <meta name="description" content={metaDescription} />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link
             rel="icon"
             type="image/svg+xml"
@@ -69,7 +64,7 @@ const tw = {
         <meta property="og:image" content={og.image} />
 
         <meta name="twitter:card" content={tw.card} />
-        <meta name="twitter:site" content={tw.site} />
+        {tw.site && <meta name="twitter:site" content={tw.site} />}
         <meta name="twitter:title" content={tw.title} />
         <meta name="twitter:description" content={tw.description} />
         <meta name="twitter:image" content={tw.image} />
@@ -87,6 +82,5 @@ const tw = {
                     ).toLocaleString();
                 });
         </script>
-        <script src="https://loopback.social/banner.js" defer is:inline></script>
     </body>
 </html>

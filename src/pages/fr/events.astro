@@ -1,0 +1,87 @@
+---
+import { WebsiteConfig, community } from "@/config";
+const config = WebsiteConfig("fr");
+
+import PageLayout from "@/layouts/PageLayout.astro";
+import EventsBanner from "@/components/EventsBanner.astro";
+import HeroPhotoOnRight from "@/components/HeroPhotoOnRight.astro";
+import EventCards from "@/components/EventCards.astro";
+import RoomPhoto from "@/assets/photos/ubucon-room.jpg";
+---
+
+<PageLayout
+    title="Événements"
+    description="Participez aux événements d’Ubuntu Cameroun : UbuCon Cameroon, rencontres, install parties et ateliers."
+    bodyClass="is-dark"
+>
+    <section class="p-section--hero p-strip is-dark">
+        <div class="row--50-50-on-large">
+            <div class="col">
+                <h1 class="u-no-margin--bottom">Participer à nos événements</h1>
+            </div>
+            <div class="col">
+                <div class="p-section--shallow">
+                    <p>
+                        Rencontrez d’autres utilisateurs d’Ubuntu et passionnés
+                        du logiciel libre au Cameroun. D’UbuCon Cameroon aux
+                        rencontres, install parties et ateliers, nos événements
+                        sont ouverts à toutes et à tous, en français et en
+                        anglais.
+                    </p>
+                </div>
+            </div>
+            <div class="p-image-container--cinematic is-cover">
+                <img
+                    class="p-image-container__image"
+                    src={config.eventsPage.heroImageSrc}
+                    alt="La grande salle du Girafe Hôtel pleine pendant UbuCon × PyCon Cameroon 2026"
+                />
+            </div>
+        </div>
+    </section>
+    <section class="p-section p-strip is-dark">
+        <EventsBanner />
+
+        <HeroPhotoOnRight
+            title="UbuCon × PyCon Cameroon 2026"
+            subtitle="17–19 septembre 2026 · Girafe Hôtel, Yaoundé"
+            mainButtonLabel={"Site de l’événement"}
+            mainButtonHref={community.ubucon.urlFr}
+            subButtonLabel={"Lire le compte rendu (anglais)"}
+            subButtonHref={community.ubucon.report}
+            imageSrc={RoomPhoto.src}
+        >
+            UbuCon Cameroon est la conférence de la Communauté Ubuntu Cameroun,
+            ouverte à toutes celles et ceux qui utilisent Ubuntu, Linux et les
+            autres technologies libres, ou qui s’y intéressent.<br /><br />
+            L’édition 2026 a réuni UbuCon Cameroon et la première PyCon
+            Cameroon pendant trois jours, dont une journée entière consacrée à
+            Ubuntu et au logiciel libre. Lisez le
+            <a href={community.ubucon.jointReport}>compte rendu commun</a> pour
+            les temps forts et les photos.
+        </HeroPhotoOnRight>
+
+        <EventCards
+            title="Autres événements"
+            cards={[
+                {
+                    photo: "keynote",
+                    title: "Rencontres et conférences",
+                    text: "De courtes présentations et des discussions sur Ubuntu, Linux et le logiciel libre, suivies d’un moment pour rencontrer les autres membres.",
+                },
+                {
+                    photo: "workshop",
+                    title: "Ateliers et install parties",
+                    text: "Des séances pratiques pour installer Ubuntu sur votre ordinateur avec de l’aide et apprendre à l’utiliser pas à pas.",
+                },
+                {
+                    photo: "friends",
+                    title: "Accueil et journées de contribution",
+                    text: "Des séances pour accueillir les nouveaux membres et les aider à faire leur première contribution à Ubuntu, de la traduction aux tests.",
+                    link: "https://discourse.ubuntu.com/t/onboarding-event/68593",
+                    linkLabel: "Onboarding Event (octobre 2025, anglais)",
+                },
+            ]}
+        />
+    </section>
+</PageLayout>
